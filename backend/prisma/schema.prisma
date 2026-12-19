@@ -1,0 +1,202 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Location {
+  id            String   @id @default(uuid())
+  name          String
+  normalizedKey String   @unique
+  country       String?
+  countryCode   String?
+  admin1        String?
+  postalCode    String?
+  latitude      Float
+  longitude     Float
+  timezone      String   @default("UTC")
+  elevation     Float?
+  source         String   @default("OPEN_METEO")
+  isFavorite     Boolean  @default(false)
+  isSaved        Boolean  @default(false)
+  customLabel    String?
+  preferredUnits String   @default("metric")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  weatherRecords    WeatherRecord[]
+  forecastSnapshots ForecastSnapshot[]
+  apiCacheEntries   ApiCacheEntry[]
+  mediaCaches       ExternalMediaCache[]
+  aiMessages        AiMessage[]
+  mlPredictions     MlPredictionLog[]
+  queryHistory      WeatherQueryHistory[]
+
+  @@index([latitude, longitude])
+  @@index([name])
+  @@index([isSaved, isFavorite])
+}
+
+model WeatherRecord {
+  id              String   @id @default(uuid())
+  locationId      String
+  location        Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  recordType      String   @default("LIVE_SNAPSHOT")
+  queryStartDate  String?
+  queryEndDate    String?
+  observedAt      DateTime
+  temperatureC    Float
+  feelsLikeC      Float?
+  humidityPct     Float?
+  windSpeedKph    Float?
+  precipitationMm Float?
+  uvIndex         Float?
+  weatherCode     Int?
+  conditionText   String?
+  aqiUs           Int?
+  aqiEu           Int?
+  pm25            Float?
+  pm10            Float?
+  co              Float?
+  no2             Float?
+  so2             Float?
+  o3              Float?
+  dataSource      String   @default("open-meteo")
+  rawPayloadJson  String?
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([locationId, observedAt])
+  @@index([recordType])
+}
+
+model ForecastSnapshot {
+  id                   String   @id @default(uuid())
+  locationId           String
+  location             Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  forecastDate         String
+  tempMaxC             Float
+  tempMinC             Float
+  precipitationSumMm   Float?
+  precipitationProbMax Int?
+  windSpeedMaxKph      Float?
+  uvIndexMax           Float?
+  weatherCode          Int?
+  conditionSummary     String?
+  source               String   @default("open-meteo")
+  fetchedAt            DateTime @default(now())
+  expiresAt            DateTime
+
+  @@unique([locationId, forecastDate])
+  @@index([expiresAt])
+}
+
+model ExternalMediaCache {
+  id          String    @id @default(uuid())
+  locationId  String?
+  location    Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  provider    String
+  cacheKey    String
+  payloadJson String
+  fetchedAt   DateTime  @default(now())
+  expiresAt   DateTime
+
+  @@unique([provider, cacheKey])
+  @@index([locationId])
+  @@index([expiresAt])
+}
+
+model ApiCacheEntry {
+  id              String    @id @default(uuid())
+  locationId      String?
+  location        Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  endpointType    String
+  cacheKey        String    @unique
+  source          String
+  observationTime String?
+  payloadJson     String
+  fetchedAt       DateTime  @default(now())
+  expiresAt       DateTime
+  lastAccessedAt  DateTime  @default(now())
+  hitCount        Int       @default(0)
+
+  @@index([endpointType, expiresAt])
+  @@index([locationId])
+}
+
+model AiConversation {
+  id        String      @id @default(uuid())
+  title     String      @default("Weather Inquiry")
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  messages  AiMessage[]
+}
+
+model AiMessage {
+  id               String         @id @default(uuid())
+  conversationId   String
+  conversation     AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  locationId       String?
+  location         Location?      @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  role             String
+  content          String
+  intent           String?
+  toolsCalledJson  String?
+  sourcesJson      String?
+  freshnessSummary String?
+  providerUsed     String?
+  latencyMs        Int?
+  createdAt        DateTime       @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model MlPredictionLog {
+  id                String    @id @default(uuid())
+  locationId        String?
+  location          Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  modelName         String
+  modelVersion      String
+  targetMetric      String
+  horizonLabel      String
+  inputFeaturesJson String
+  predictedValue    Float
+  errorMarginRmse   Float?
+  datasetVersion    String?
+  createdAt         DateTime  @default(now())
+
+  @@index([locationId, createdAt])
+}
+
+model AppPreference {
+  id                    String   @id @default("default")
+  temperatureUnit       String   @default("celsius")
+  windSpeedUnit         String   @default("kmh")
+  precipitationUnit     String   @default("mm")
+  autoRefreshIntervalMs Int      @default(900000)
+  defaultLocationId     String?
+  updatedAt             DateTime @updatedAt
+}
+
+model WeatherQueryHistory {
+  id          String    @id @default(uuid())
+  locationId  String?
+  location    Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  queryType   String
+  queryLabel  String
+  latitude    Float?
+  longitude   Float?
+  startDate   String?
+  endDate     String?
+  cacheStatus String?
+  createdAt   DateTime  @default(now())
+
+  @@index([createdAt])
+  @@index([queryType])
+  @@index([locationId])
+}

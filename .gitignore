@@ -1,0 +1,63 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+frontend/.env*
+backend/.env*
+ml-service/.env*
+!.env.example
+
+# Node.js / Frontend / Backend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Python / ML Service
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# SQLite Databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+backend/prisma/*.db*
+
+# Datasets & Trained Models (keep directory structure via .gitkeep)
+data/raw/*.csv
+data/raw/*.parquet
+data/raw/*.zip
+data/processed/*
+data/external/*
+models/*.joblib
+models/*.pkl
+models/*.pt
+models/*.onnx
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+!models/.gitkeep
+
+# Notebooks, Logs, Coverage, OS, HTTP Cache
+.ipynb_checkpoints/
+.cache
+.cache.*
+logs/
+*.log
+coverage/
+htmlcov/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4265 @@
+{
+  "model_version": "v1.0.0",
+  "trained_at_utc": "2026-12-07T05:53:28.612867+00:00",
+  "random_seed": 42,
+  "raw_dataset_sha256": "be39946635a451996421eaaacfba0d0b5727c6a599f3a57566f79ec2ac8ecb56",
+  "cleaned_dataset_sha256": "e67e87b00ed4273abbab596e2006e52f7ef83daca55f6ef3baeda4fec970d728",
+  "cleaned_dataset_path": "C:\\Users\\HP\\OneDrive\\Desktop\\PM Accelerator\\data\\processed\\global_weather_cleaned_v1.csv",
+  "feature_columns": [
+    "temperature_celsius",
+    "feels_like_celsius",
+    "humidity",
+    "wind_kph",
+    "pressure_mb",
+    "precip_mm",
+    "cloud",
+    "visibility_km",
+    "uv_index",
+    "gust_kph",
+    "air_quality_PM2.5",
+    "air_quality_Ozone",
+    "daylight_minutes",
+    "lag1_temperature_c",
+    "lag2_temperature_c",
+    "lag3_temperature_c",
+    "lag1_feels_like_c",
+    "lag1_humidity",
+    "lag1_wind_kph",
+    "lag1_precip_mm",
+    "lag1_pressure_mb",
+    "temp_diff_1d",
+    "pressure_diff_1d",
+    "humidity_diff_1d",
+    "roll3_mean_temp",
+    "roll3_std_temp",
+    "roll7_mean_temp",
+    "roll7_std_temp",
+    "roll7_mean_humidity",
+    "roll7_mean_wind_kph",
+    "roll7_sum_precip_mm",
+    "target_sin_doy",
+    "target_cos_doy",
+    "target_sin_hour",
+    "target_cos_hour",
+    "origin_sin_hour",
+    "origin_cos_hour",
+    "target_month",
+    "target_dayofweek",
+    "lead_hours",
+    "canonical_latitude",
+    "abs_latitude",
+    "canonical_longitude"
+  ],
+  "horizon_feasibility": {
+    "1h": {
+      "supported": false,
+      "reason": "Hourly 1h horizon is unsupported: dataset snapshots are daily (~24h median interval; <=1.5h pairs <0.01%)."
+    },
+    "6h": {
+      "supported": false,
+      "reason": "Sub-daily 6h horizon is unsupported: dataset snapshots are daily (~24h median interval; 5-7h pairs ~0.11%)."
+    },
+    "24h": {
+      "supported": true,
+      "min_lead_hours": 20.0,
+      "max_lead_hours": 28.0,
+      "split_gap_hours": 48.0
+    }
+  },
+  "eligible_cities_count": 198,
+  "eligible_cities": [
+    {
+      "city_id": "Afghanistan / Kabul",
+      "country": "Afghanistan",
+      "location_name": "Kabul",
+      "latitude": 34.5167,
+      "longitude": 69.1833,
+      "timezone": "Asia/Kabul",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Albania / Tirana",
+      "country": "Albania",
+      "location_name": "Tirana",
+      "latitude": 41.3275,
+      "longitude": 19.8189,
+      "timezone": "Europe/Tirane",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Algeria / Algiers",
+      "country": "Algeria",
+      "location_name": "Algiers",
+      "latitude": 36.7631,
+      "longitude": 3.0506,
+      "timezone": "Africa/Algiers",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Andorra / Andorra La Vella",
+      "country": "Andorra",
+      "location_name": "Andorra La Vella",
+      "latitude": 42.5,
+      "longitude": 1.5167,
+      "timezone": "Europe/Andorra",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Angola / Luanda",
+      "country": "Angola",
+      "location_name": "Luanda",
+      "latitude": -8.8383,
+      "longitude": 13.2344,
+      "timezone": "Africa/Luanda",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Antigua and Barbuda / Saint John's",
+      "country": "Antigua and Barbuda",
+      "location_name": "Saint John's",
+      "latitude": 17.1167,
+      "longitude": -61.85,
+      "timezone": "America/Antigua",
+      "observation_count": 874,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Argentina / Buenos Aires",
+      "country": "Argentina",
+      "location_name": "Buenos Aires",
+      "latitude": -34.5875,
+      "longitude": -58.6725,
+      "timezone": "America/Argentina/Buenos_Aires",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Armenia / Yerevan",
+      "country": "Armenia",
+      "location_name": "Yerevan",
+      "latitude": 40.1811,
+      "longitude": 44.5136,
+      "timezone": "Asia/Yerevan",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Australia / Canberra",
+      "country": "Australia",
+      "location_name": "Canberra",
+      "latitude": -35.2833,
+      "longitude": 149.2167,
+      "timezone": "Australia/Sydney",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Austria / Vienna",
+      "country": "Austria",
+      "location_name": "Vienna",
+      "latitude": 48.2,
+      "longitude": 16.3667,
+      "timezone": "Europe/Vienna",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Azerbaijan / Baku",
+      "country": "Azerbaijan",
+      "location_name": "Baku",
+      "latitude": 40.3953,
+      "longitude": 49.8822,
+      "timezone": "Asia/Baku",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Bahamas / Nassau",
+      "country": "Bahamas",
+      "location_name": "Nassau",
+      "latitude": 25.0833,
+      "longitude": -77.35,
+      "timezone": "America/Nassau",
+      "observation_count": 872,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Bahrain / Manama",
+      "country": "Bahrain",
+      "location_name": "Manama",
+      "latitude": 26.2361,
+      "longitude": 50.5831,
+      "timezone": "Asia/Bahrain",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Bangladesh / Dhaka",
+      "country": "Bangladesh",
+      "location_name": "Dhaka",
+      "latitude": 23.7231,
+      "longitude": 90.4086,
+      "timezone": "Asia/Dhaka",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Barbados / Bridgetown",
+      "country": "Barbados",
+      "location_name": "Bridgetown",
+      "latitude": 13.1,
+      "longitude": -59.6167,
+      "timezone": "America/Barbados",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Belarus / Minsk",
+      "country": "Belarus",
+      "location_name": "Minsk",
+      "latitude": 53.9,
+      "longitude": 27.5667,
+      "timezone": "Europe/Minsk",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Belgium / 'S Gravenjansdijk",
+      "country": "Belgium",
+      "location_name": "'S Gravenjansdijk",
+      "latitude": 51.25,
+      "longitude": 3.6333,
+      "timezone": "Europe/Brussels",
+      "observation_count": 431,
+      "last_observed_utc": "2025-08-20T09:15:00Z"
+    },
+    {
+      "city_id": "Belgium / 'S-Gravenbrakel",
+      "country": "Belgium",
+      "location_name": "'S-Gravenbrakel",
+      "latitude": 50.6,
+      "longitude": 4.1333,
+      "timezone": "Europe/Brussels",
+      "observation_count": 324,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Belgium / Brussels",
+      "country": "Belgium",
+      "location_name": "Brussels",
+      "latitude": 50.8333,
+      "longitude": 4.3333,
+      "timezone": "Europe/Brussels",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Belize / Belmopan",
+      "country": "Belize",
+      "location_name": "Belmopan",
+      "latitude": 17.25,
+      "longitude": -88.7667,
+      "timezone": "America/Belize",
+      "observation_count": 873,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Benin / Porto-Novo",
+      "country": "Benin",
+      "location_name": "Porto-Novo",
+      "latitude": 6.4833,
+      "longitude": 2.6167,
+      "timezone": "Africa/Porto-Novo",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Bhutan / Thimphu",
+      "country": "Bhutan",
+      "location_name": "Thimphu",
+      "latitude": 27.4833,
+      "longitude": 89.6,
+      "timezone": "Asia/Thimphu",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Bolivia / National",
+      "country": "Bolivia",
+      "location_name": "National",
+      "latitude": -11.1833,
+      "longitude": -67.0833,
+      "timezone": "America/La_Paz",
+      "observation_count": 872,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Bolivia / Sucre",
+      "country": "Bolivia",
+      "location_name": "Sucre",
+      "latitude": -19.0431,
+      "longitude": -65.2592,
+      "timezone": "America/La_Paz",
+      "observation_count": 872,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Bosnia and Herzegovina / Sarajevo",
+      "country": "Bosnia and Herzegovina",
+      "location_name": "Sarajevo",
+      "latitude": 43.85,
+      "longitude": 18.3833,
+      "timezone": "Europe/Sarajevo",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Botswana / Gaborone",
+      "country": "Botswana",
+      "location_name": "Gaborone",
+      "latitude": -24.6464,
+      "longitude": 25.9119,
+      "timezone": "Africa/Gaborone",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Brazil / Bras",
+      "country": "Brazil",
+      "location_name": "Bras",
+      "latitude": -2.0833,
+      "longitude": -58.1667,
+      "timezone": "America/Manaus",
+      "observation_count": 872,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Brunei Darussalam / Bandar Seri Begawan",
+      "country": "Brunei Darussalam",
+      "location_name": "Bandar Seri Begawan",
+      "latitude": 4.8833,
+      "longitude": 114.9333,
+      "timezone": "Asia/Brunei",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Bulgaria / Bogot",
+      "country": "Bulgaria",
+      "location_name": "Bogot",
+      "latitude": 43.3167,
+      "longitude": 24.7,
+      "timezone": "Europe/Sofia",
+      "observation_count": 733,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Bulgaria / Sofia",
+      "country": "Bulgaria",
+      "location_name": "Sofia",
+      "latitude": 42.6833,
+      "longitude": 23.3167,
+      "timezone": "Europe/Sofia",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Burkina Faso / Ouagadougou",
+      "country": "Burkina Faso",
+      "location_name": "Ouagadougou",
+      "latitude": 12.3703,
+      "longitude": -1.5247,
+      "timezone": "Africa/Ouagadougou",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Burundi / Bujumbura",
+      "country": "Burundi",
+      "location_name": "Bujumbura",
+      "latitude": -3.3761,
+      "longitude": 29.36,
+      "timezone": "Africa/Bujumbura",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Cambodia / Phnom Penh",
+      "country": "Cambodia",
+      "location_name": "Phnom Penh",
+      "latitude": 11.55,
+      "longitude": 104.9167,
+      "timezone": "Asia/Phnom_Penh",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Cameroon / Ngaoundere",
+      "country": "Cameroon",
+      "location_name": "Ngaoundere",
+      "latitude": 7.3167,
+      "longitude": 13.5833,
+      "timezone": "Africa/Douala",
+      "observation_count": 424,
+      "last_observed_utc": "2025-08-20T09:30:00Z"
+    },
+    {
+      "city_id": "Canada / Ottawa",
+      "country": "Canada",
+      "location_name": "Ottawa",
+      "latitude": 45.4167,
+      "longitude": -75.7,
+      "timezone": "America/Toronto",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Cape Verde / Praia",
+      "country": "Cape Verde",
+      "location_name": "Praia",
+      "latitude": 14.9315,
+      "longitude": -23.5125,
+      "timezone": "Atlantic/Cape_Verde",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Central African Republic / Bangui",
+      "country": "Central African Republic",
+      "location_name": "Bangui",
+      "latitude": 4.3667,
+      "longitude": 18.5833,
+      "timezone": "Africa/Kinshasa",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Chad / N'djamena",
+      "country": "Chad",
+      "location_name": "N'djamena",
+      "latitude": 12.1131,
+      "longitude": 15.0492,
+      "timezone": "Africa/Ndjamena",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Chile / Santiago",
+      "country": "Chile",
+      "location_name": "Santiago",
+      "latitude": -33.45,
+      "longitude": -70.6667,
+      "timezone": "America/Santiago",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "China / Beijing",
+      "country": "China",
+      "location_name": "Beijing",
+      "latitude": 39.9289,
+      "longitude": 116.3883,
+      "timezone": "Asia/Shanghai",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Comoros / Moroni",
+      "country": "Comoros",
+      "location_name": "Moroni",
+      "latitude": -11.7042,
+      "longitude": 43.2403,
+      "timezone": "Indian/Comoro",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Congo / Brazzaville",
+      "country": "Congo",
+      "location_name": "Brazzaville",
+      "latitude": -4.2592,
+      "longitude": 15.2847,
+      "timezone": "Africa/Brazzaville",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Costa Rica / San Ignacio",
+      "country": "Costa Rica",
+      "location_name": "San Ignacio",
+      "latitude": 9.8,
+      "longitude": -84.1667,
+      "timezone": "America/Costa_Rica",
+      "observation_count": 439,
+      "last_observed_utc": "2025-08-20T09:15:00Z"
+    },
+    {
+      "city_id": "Costa Rica / San Jose",
+      "country": "Costa Rica",
+      "location_name": "San Jose",
+      "latitude": 9.9333,
+      "longitude": -84.0833,
+      "timezone": "America/Costa_Rica",
+      "observation_count": 284,
+      "last_observed_utc": "2026-06-03T06:00:00Z"
+    },
+    {
+      "city_id": "Cote d'Ivoire / Yamoussoukro",
+      "country": "Cote d'Ivoire",
+      "location_name": "Yamoussoukro",
+      "latitude": 6.8167,
+      "longitude": -5.2833,
+      "timezone": "Africa/Abidjan",
+      "observation_count": 416,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Croatia / Zagreb",
+      "country": "Croatia",
+      "location_name": "Zagreb",
+      "latitude": 45.8,
+      "longitude": 16.0,
+      "timezone": "Europe/Zagreb",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Cuba / Havana",
+      "country": "Cuba",
+      "location_name": "Havana",
+      "latitude": 23.1319,
+      "longitude": -82.3642,
+      "timezone": "America/Havana",
+      "observation_count": 874,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Cyprus / Nicosia",
+      "country": "Cyprus",
+      "location_name": "Nicosia",
+      "latitude": 35.1667,
+      "longitude": 33.3667,
+      "timezone": "Asia/Nicosia",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Czech Republic / Prague",
+      "country": "Czech Republic",
+      "location_name": "Prague",
+      "latitude": 50.0833,
+      "longitude": 14.4667,
+      "timezone": "Europe/Prague",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Democratic Republic of Congo / Kinshasa",
+      "country": "Democratic Republic of Congo",
+      "location_name": "Kinshasa",
+      "latitude": -4.3,
+      "longitude": 15.3,
+      "timezone": "Africa/Kinshasa",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Denmark / Copenhagen",
+      "country": "Denmark",
+      "location_name": "Copenhagen",
+      "latitude": 55.6667,
+      "longitude": 12.5833,
+      "timezone": "Europe/Copenhagen",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Djibouti / Djibouti",
+      "country": "Djibouti",
+      "location_name": "Djibouti",
+      "latitude": 11.595,
+      "longitude": 43.1481,
+      "timezone": "Africa/Djibouti",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Dominica / Roseau",
+      "country": "Dominica",
+      "location_name": "Roseau",
+      "latitude": 15.3,
+      "longitude": -61.4,
+      "timezone": "America/Dominica",
+      "observation_count": 873,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Dominican Republic / Santo Domingo",
+      "country": "Dominican Republic",
+      "location_name": "Santo Domingo",
+      "latitude": 18.4667,
+      "longitude": -69.9,
+      "timezone": "America/Santo_Domingo",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Ecuador / Quito",
+      "country": "Ecuador",
+      "location_name": "Quito",
+      "latitude": -0.2167,
+      "longitude": -78.5,
+      "timezone": "America/Guayaquil",
+      "observation_count": 873,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Egypt / Cairo",
+      "country": "Egypt",
+      "location_name": "Cairo",
+      "latitude": 30.05,
+      "longitude": 31.25,
+      "timezone": "Africa/Cairo",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "El Salvador / San Salvador",
+      "country": "El Salvador",
+      "location_name": "San Salvador",
+      "latitude": 13.7086,
+      "longitude": -89.2031,
+      "timezone": "America/El_Salvador",
+      "observation_count": 871,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Equatorial Guinea / Malabo",
+      "country": "Equatorial Guinea",
+      "location_name": "Malabo",
+      "latitude": 3.75,
+      "longitude": 8.7833,
+      "timezone": "Africa/Malabo",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Eritrea / Asmara",
+      "country": "Eritrea",
+      "location_name": "Asmara",
+      "latitude": 15.3333,
+      "longitude": 38.9333,
+      "timezone": "Africa/Asmara",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Estonia / Tallinn",
+      "country": "Estonia",
+      "location_name": "Tallinn",
+      "latitude": 59.4339,
+      "longitude": 24.7281,
+      "timezone": "Europe/Tallinn",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Ethiopia / Addis Ababa",
+      "country": "Ethiopia",
+      "location_name": "Addis Ababa",
+      "latitude": 9.0333,
+      "longitude": 38.7,
+      "timezone": "Africa/Addis_Ababa",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Fiji Islands / Suva",
+      "country": "Fiji Islands",
+      "location_name": "Suva",
+      "latitude": -18.1333,
+      "longitude": 178.4167,
+      "timezone": "Pacific/Fiji",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Finland / Helsinki",
+      "country": "Finland",
+      "location_name": "Helsinki",
+      "latitude": 60.1756,
+      "longitude": 24.9342,
+      "timezone": "Europe/Helsinki",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "France / Paris",
+      "country": "France",
+      "location_name": "Paris",
+      "latitude": 48.8667,
+      "longitude": 2.3333,
+      "timezone": "Europe/Paris",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Gabon / Libreville",
+      "country": "Gabon",
+      "location_name": "Libreville",
+      "latitude": 0.3833,
+      "longitude": 9.45,
+      "timezone": "Africa/Libreville",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Gambia / Banjul",
+      "country": "Gambia",
+      "location_name": "Banjul",
+      "latitude": 13.4531,
+      "longitude": -16.5775,
+      "timezone": "Africa/Banjul",
+      "observation_count": 874,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Georgia / Tbilisi",
+      "country": "Georgia",
+      "location_name": "Tbilisi",
+      "latitude": 41.725,
+      "longitude": 44.7908,
+      "timezone": "Asia/Tbilisi",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Germany / Berlin",
+      "country": "Germany",
+      "location_name": "Berlin",
+      "latitude": 52.5167,
+      "longitude": 13.4,
+      "timezone": "Europe/Berlin",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Ghana / Accra",
+      "country": "Ghana",
+      "location_name": "Accra",
+      "latitude": 5.55,
+      "longitude": -0.2167,
+      "timezone": "Africa/Accra",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Greece / Athens",
+      "country": "Greece",
+      "location_name": "Athens",
+      "latitude": 37.9795,
+      "longitude": 23.7162,
+      "timezone": "Europe/Athens",
+      "observation_count": 874,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Grenada / Saint George's",
+      "country": "Grenada",
+      "location_name": "Saint George's",
+      "latitude": 12.05,
+      "longitude": -61.75,
+      "timezone": "America/Grenada",
+      "observation_count": 872,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Guatemala / Guatemala City",
+      "country": "Guatemala",
+      "location_name": "Guatemala City",
+      "latitude": 14.6211,
+      "longitude": -90.5269,
+      "timezone": "America/Guatemala",
+      "observation_count": 871,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Guinea / Conakry",
+      "country": "Guinea",
+      "location_name": "Conakry",
+      "latitude": 9.5092,
+      "longitude": -13.7122,
+      "timezone": "Africa/Conakry",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Guinea-Bissau / Bissau",
+      "country": "Guinea-Bissau",
+      "location_name": "Bissau",
+      "latitude": 11.85,
+      "longitude": -15.5833,
+      "timezone": "Africa/Bissau",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Guyana / Georgetown",
+      "country": "Guyana",
+      "location_name": "Georgetown",
+      "latitude": 6.8,
+      "longitude": -58.1667,
+      "timezone": "America/Guyana",
+      "observation_count": 874,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Haiti / Port-Au-Prince",
+      "country": "Haiti",
+      "location_name": "Port-Au-Prince",
+      "latitude": 18.5392,
+      "longitude": -72.335,
+      "timezone": "America/Port-au-Prince",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Honduras / Tegucigalpa",
+      "country": "Honduras",
+      "location_name": "Tegucigalpa",
+      "latitude": 14.1,
+      "longitude": -87.2167,
+      "timezone": "America/Tegucigalpa",
+      "observation_count": 873,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Hungary / Budapest",
+      "country": "Hungary",
+      "location_name": "Budapest",
+      "latitude": 47.5,
+      "longitude": 19.0833,
+      "timezone": "Europe/Budapest",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Iceland / Vestmannaeyjar",
+      "country": "Iceland",
+      "location_name": "Vestmannaeyjar",
+      "latitude": 63.365,
+      "longitude": -20.2075,
+      "timezone": "Atlantic/Reykjavik",
+      "observation_count": 424,
+      "last_observed_utc": "2025-08-20T09:15:00Z"
+    },
+    {
+      "city_id": "India / New Delhi",
+      "country": "India",
+      "location_name": "New Delhi",
+      "latitude": 28.6,
+      "longitude": 77.2,
+      "timezone": "Asia/Kolkata",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Indonesia / Jakarta",
+      "country": "Indonesia",
+      "location_name": "Jakarta",
+      "latitude": -6.2146,
+      "longitude": 106.8451,
+      "timezone": "Asia/Jakarta",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Indonesia / Laos",
+      "country": "Indonesia",
+      "location_name": "Laos",
+      "latitude": -8.1826,
+      "longitude": 114.3188,
+      "timezone": "Asia/Jakarta",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Iran / Chi Chi Khvar",
+      "country": "Iran",
+      "location_name": "Chi Chi Khvar",
+      "latitude": 36.2625,
+      "longitude": 46.59,
+      "timezone": "Asia/Tehran",
+      "observation_count": 834,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Iran / Tehran",
+      "country": "Iran",
+      "location_name": "Tehran",
+      "latitude": 35.7261,
+      "longitude": 51.3304,
+      "timezone": "Asia/Tehran",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Iraq / Baghdad",
+      "country": "Iraq",
+      "location_name": "Baghdad",
+      "latitude": 33.3386,
+      "longitude": 44.3939,
+      "timezone": "Asia/Baghdad",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Ireland / Dublin",
+      "country": "Ireland",
+      "location_name": "Dublin",
+      "latitude": 53.3331,
+      "longitude": -6.2489,
+      "timezone": "Europe/Dublin",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Israel / Jerusalem",
+      "country": "Israel",
+      "location_name": "Jerusalem",
+      "latitude": 31.78,
+      "longitude": 35.23,
+      "timezone": "Asia/Jerusalem",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Italy / Rome",
+      "country": "Italy",
+      "location_name": "Rome",
+      "latitude": 41.9,
+      "longitude": 12.4833,
+      "timezone": "Europe/Rome",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Jamaica / Port Royal",
+      "country": "Jamaica",
+      "location_name": "Port Royal",
+      "latitude": 17.9333,
+      "longitude": -76.85,
+      "timezone": "America/Jamaica",
+      "observation_count": 420,
+      "last_observed_utc": "2025-08-20T09:30:00Z"
+    },
+    {
+      "city_id": "Japan / Tokyo",
+      "country": "Japan",
+      "location_name": "Tokyo",
+      "latitude": 35.6895,
+      "longitude": 139.6917,
+      "timezone": "Asia/Tokyo",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Jordan / Amman",
+      "country": "Jordan",
+      "location_name": "Amman",
+      "latitude": 31.95,
+      "longitude": 35.9333,
+      "timezone": "Asia/Amman",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Kazakhstan / Astana",
+      "country": "Kazakhstan",
+      "location_name": "Astana",
+      "latitude": 51.1811,
+      "longitude": 71.4278,
+      "timezone": "Asia/Almaty",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Kenya / Nairobi",
+      "country": "Kenya",
+      "location_name": "Nairobi",
+      "latitude": -1.2833,
+      "longitude": 36.8167,
+      "timezone": "Africa/Nairobi",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Kiribati / Tarawa",
+      "country": "Kiribati",
+      "location_name": "Tarawa",
+      "latitude": -0.8833,
+      "longitude": 169.5333,
+      "timezone": "Pacific/Tarawa",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Kuwait / Kuwait City",
+      "country": "Kuwait",
+      "location_name": "Kuwait City",
+      "latitude": 29.3667,
+      "longitude": 47.96,
+      "timezone": "Asia/Kuwait",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Kyrghyzstan / Bishkek",
+      "country": "Kyrghyzstan",
+      "location_name": "Bishkek",
+      "latitude": 42.8731,
+      "longitude": 74.6003,
+      "timezone": "Asia/Bishkek",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Latvia / Riga",
+      "country": "Latvia",
+      "location_name": "Riga",
+      "latitude": 56.95,
+      "longitude": 24.1,
+      "timezone": "Europe/Riga",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Lebanon / Beirut",
+      "country": "Lebanon",
+      "location_name": "Beirut",
+      "latitude": 33.8719,
+      "longitude": 35.5097,
+      "timezone": "Asia/Beirut",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Lesotho / Maseru",
+      "country": "Lesotho",
+      "location_name": "Maseru",
+      "latitude": -29.3167,
+      "longitude": 27.4833,
+      "timezone": "Africa/Maseru",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Liberia / Monrovia",
+      "country": "Liberia",
+      "location_name": "Monrovia",
+      "latitude": 6.3106,
+      "longitude": -10.8047,
+      "timezone": "Africa/Monrovia",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Liechtenstein / Vaduz",
+      "country": "Liechtenstein",
+      "location_name": "Vaduz",
+      "latitude": 47.1333,
+      "longitude": 9.5167,
+      "timezone": "Europe/Zurich",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Lithuania / Vilnius",
+      "country": "Lithuania",
+      "location_name": "Vilnius",
+      "latitude": 54.6833,
+      "longitude": 25.3167,
+      "timezone": "Europe/Vilnius",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Luxembourg / Luxembourg",
+      "country": "Luxembourg",
+      "location_name": "Luxembourg",
+      "latitude": 49.6117,
+      "longitude": 6.13,
+      "timezone": "Europe/Luxembourg",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Macedonia / Skopje",
+      "country": "Macedonia",
+      "location_name": "Skopje",
+      "latitude": 42.0,
+      "longitude": 21.4333,
+      "timezone": "Europe/Skopje",
+      "observation_count": 872,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Madagascar / Antananarivo",
+      "country": "Madagascar",
+      "location_name": "Antananarivo",
+      "latitude": -18.9167,
+      "longitude": 47.5167,
+      "timezone": "Indian/Antananarivo",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Madagascar / Ivory",
+      "country": "Madagascar",
+      "location_name": "Ivory",
+      "latitude": -24.3667,
+      "longitude": 46.45,
+      "timezone": "Indian/Antananarivo",
+      "observation_count": 458,
+      "last_observed_utc": "2025-08-20T09:30:00Z"
+    },
+    {
+      "city_id": "Malawi / Lilongwe",
+      "country": "Malawi",
+      "location_name": "Lilongwe",
+      "latitude": -13.9833,
+      "longitude": 33.7833,
+      "timezone": "Africa/Blantyre",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Malaysia / Kuala Lumpur",
+      "country": "Malaysia",
+      "location_name": "Kuala Lumpur",
+      "latitude": 3.1667,
+      "longitude": 101.7,
+      "timezone": "Asia/Kuala_Lumpur",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Maldives / Dhidhdhoo",
+      "country": "Maldives",
+      "location_name": "Dhidhdhoo",
+      "latitude": 6.8833,
+      "longitude": 73.1,
+      "timezone": "Indian/Maldives",
+      "observation_count": 839,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Mali / Bamako",
+      "country": "Mali",
+      "location_name": "Bamako",
+      "latitude": 12.65,
+      "longitude": -8.0,
+      "timezone": "Africa/Bamako",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Malta / Valletta",
+      "country": "Malta",
+      "location_name": "Valletta",
+      "latitude": 35.8997,
+      "longitude": 14.5147,
+      "timezone": "Europe/Malta",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Marshall Islands / Majuro",
+      "country": "Marshall Islands",
+      "location_name": "Majuro",
+      "latitude": 7.1,
+      "longitude": 171.3833,
+      "timezone": "Pacific/Majuro",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Mauritania / Nouakchott",
+      "country": "Mauritania",
+      "location_name": "Nouakchott",
+      "latitude": 18.0864,
+      "longitude": -15.9753,
+      "timezone": "Africa/Nouakchott",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Mauritius / Port Louis",
+      "country": "Mauritius",
+      "location_name": "Port Louis",
+      "latitude": -20.1619,
+      "longitude": 57.4989,
+      "timezone": "Indian/Mauritius",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Mexico / Mexico City",
+      "country": "Mexico",
+      "location_name": "Mexico City",
+      "latitude": 19.4285,
+      "longitude": -99.1277,
+      "timezone": "America/Mexico_City",
+      "observation_count": 874,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Micronesia / Palikir",
+      "country": "Micronesia",
+      "location_name": "Palikir",
+      "latitude": 6.9167,
+      "longitude": 158.15,
+      "timezone": "Pacific/Pohnpei",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Monaco / Monaco",
+      "country": "Monaco",
+      "location_name": "Monaco",
+      "latitude": 43.7333,
+      "longitude": 7.4167,
+      "timezone": "Europe/Paris",
+      "observation_count": 874,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Mongolia / Ulaanbaatar",
+      "country": "Mongolia",
+      "location_name": "Ulaanbaatar",
+      "latitude": 47.9167,
+      "longitude": 106.9167,
+      "timezone": "Asia/Ulaanbaatar",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Montenegro / Podgorica",
+      "country": "Montenegro",
+      "location_name": "Podgorica",
+      "latitude": 42.4411,
+      "longitude": 19.2636,
+      "timezone": "Europe/Podgorica",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Morocco / Rabat",
+      "country": "Morocco",
+      "location_name": "Rabat",
+      "latitude": 34.0253,
+      "longitude": -6.8361,
+      "timezone": "Africa/Casablanca",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Mozambique / Maputo",
+      "country": "Mozambique",
+      "location_name": "Maputo",
+      "latitude": -25.9653,
+      "longitude": 32.5892,
+      "timezone": "Africa/Maputo",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Myanmar / Yangon",
+      "country": "Myanmar",
+      "location_name": "Yangon",
+      "latitude": 16.7833,
+      "longitude": 96.1667,
+      "timezone": "Asia/Yangon",
+      "observation_count": 424,
+      "last_observed_utc": "2025-08-20T09:30:00Z"
+    },
+    {
+      "city_id": "Namibia / Windhoek",
+      "country": "Namibia",
+      "location_name": "Windhoek",
+      "latitude": -22.5717,
+      "longitude": 17.0822,
+      "timezone": "Africa/Windhoek",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Nepal / Kathmandu",
+      "country": "Nepal",
+      "location_name": "Kathmandu",
+      "latitude": 27.7167,
+      "longitude": 85.3167,
+      "timezone": "Asia/Kathmandu",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Netherlands / Amsterdam",
+      "country": "Netherlands",
+      "location_name": "Amsterdam",
+      "latitude": 52.374,
+      "longitude": 4.8897,
+      "timezone": "Europe/Amsterdam",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "New Zealand / Wellington",
+      "country": "New Zealand",
+      "location_name": "Wellington",
+      "latitude": -41.3,
+      "longitude": 174.7833,
+      "timezone": "Pacific/Auckland",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Nicaragua / Managua",
+      "country": "Nicaragua",
+      "location_name": "Managua",
+      "latitude": 12.1508,
+      "longitude": -86.2683,
+      "timezone": "America/Managua",
+      "observation_count": 872,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Niger / Niamey",
+      "country": "Niger",
+      "location_name": "Niamey",
+      "latitude": 13.52,
+      "longitude": 2.1167,
+      "timezone": "Africa/Niamey",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Nigeria / Abuja",
+      "country": "Nigeria",
+      "location_name": "Abuja",
+      "latitude": 9.1758,
+      "longitude": 7.1808,
+      "timezone": "Africa/Lagos",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "North Korea / Pyongyang",
+      "country": "North Korea",
+      "location_name": "Pyongyang",
+      "latitude": 39.0194,
+      "longitude": 125.7547,
+      "timezone": "Asia/Pyongyang",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Norway / Oslo",
+      "country": "Norway",
+      "location_name": "Oslo",
+      "latitude": 59.9167,
+      "longitude": 10.75,
+      "timezone": "Europe/Oslo",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Oman / Muscat",
+      "country": "Oman",
+      "location_name": "Muscat",
+      "latitude": 23.6133,
+      "longitude": 58.5933,
+      "timezone": "Asia/Muscat",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Pakistan / Islamabad",
+      "country": "Pakistan",
+      "location_name": "Islamabad",
+      "latitude": 33.7,
+      "longitude": 73.1667,
+      "timezone": "Asia/Karachi",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Palau / Airai",
+      "country": "Palau",
+      "location_name": "Airai",
+      "latitude": 7.3575,
+      "longitude": 134.5578,
+      "timezone": "Pacific/Palau",
+      "observation_count": 371,
+      "last_observed_utc": "2025-08-20T09:30:00Z"
+    },
+    {
+      "city_id": "Panama / Panama City",
+      "country": "Panama",
+      "location_name": "Panama City",
+      "latitude": 8.9667,
+      "longitude": -79.5333,
+      "timezone": "America/Panama",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Papua New Guinea / Port Moresby",
+      "country": "Papua New Guinea",
+      "location_name": "Port Moresby",
+      "latitude": -9.4647,
+      "longitude": 147.1925,
+      "timezone": "Pacific/Port_Moresby",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Paraguay / Aurora",
+      "country": "Paraguay",
+      "location_name": "Aurora",
+      "latitude": -23.4333,
+      "longitude": -61.3333,
+      "timezone": "America/Asuncion",
+      "observation_count": 423,
+      "last_observed_utc": "2025-08-20T09:30:00Z"
+    },
+    {
+      "city_id": "Peru / Lima",
+      "country": "Peru",
+      "location_name": "Lima",
+      "latitude": -12.05,
+      "longitude": -77.05,
+      "timezone": "America/Lima",
+      "observation_count": 873,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Philippines / Manila",
+      "country": "Philippines",
+      "location_name": "Manila",
+      "latitude": 14.6042,
+      "longitude": 120.9822,
+      "timezone": "Asia/Manila",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Poland / Warsaw",
+      "country": "Poland",
+      "location_name": "Warsaw",
+      "latitude": 52.25,
+      "longitude": 21.0,
+      "timezone": "Europe/Warsaw",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Portugal / Lisbon",
+      "country": "Portugal",
+      "location_name": "Lisbon",
+      "latitude": 38.7167,
+      "longitude": -9.1333,
+      "timezone": "Europe/Lisbon",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Qatar / Doha",
+      "country": "Qatar",
+      "location_name": "Doha",
+      "latitude": 25.2867,
+      "longitude": 51.5333,
+      "timezone": "Asia/Qatar",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Romania / Bucharest",
+      "country": "Romania",
+      "location_name": "Bucharest",
+      "latitude": 44.4333,
+      "longitude": 26.1,
+      "timezone": "Europe/Bucharest",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Russia / Moscow",
+      "country": "Russia",
+      "location_name": "Moscow",
+      "latitude": 55.7522,
+      "longitude": 37.6156,
+      "timezone": "Europe/Moscow",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Rwanda / Kigali",
+      "country": "Rwanda",
+      "location_name": "Kigali",
+      "latitude": -1.9536,
+      "longitude": 30.0606,
+      "timezone": "Africa/Kigali",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Saint Kitts and Nevis / Basseterre",
+      "country": "Saint Kitts and Nevis",
+      "location_name": "Basseterre",
+      "latitude": 17.3,
+      "longitude": -62.7167,
+      "timezone": "America/St_Kitts",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Saint Lucia / Castries",
+      "country": "Saint Lucia",
+      "location_name": "Castries",
+      "latitude": 14.0,
+      "longitude": -61.0,
+      "timezone": "America/St_Lucia",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Saint Vincent and the Grenadines / Kingstown",
+      "country": "Saint Vincent and the Grenadines",
+      "location_name": "Kingstown",
+      "latitude": 13.1333,
+      "longitude": -61.2167,
+      "timezone": "America/St_Vincent",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Samoa / Apia",
+      "country": "Samoa",
+      "location_name": "Apia",
+      "latitude": -13.8333,
+      "longitude": -171.7333,
+      "timezone": "Pacific/Apia",
+      "observation_count": 872,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "San Marino / San Marino",
+      "country": "San Marino",
+      "location_name": "San Marino",
+      "latitude": 43.9333,
+      "longitude": 12.45,
+      "timezone": "Europe/San_Marino",
+      "observation_count": 874,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Saudi Arabia / Riyadh",
+      "country": "Saudi Arabia",
+      "location_name": "Riyadh",
+      "latitude": 24.6408,
+      "longitude": 46.7728,
+      "timezone": "Asia/Riyadh",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Senegal / Dakar",
+      "country": "Senegal",
+      "location_name": "Dakar",
+      "latitude": 14.6708,
+      "longitude": -17.4381,
+      "timezone": "Africa/Dakar",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Serbia / Belgrade",
+      "country": "Serbia",
+      "location_name": "Belgrade",
+      "latitude": 44.804,
+      "longitude": 20.4651,
+      "timezone": "Europe/Belgrade",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Seychelles Islands / Victoria",
+      "country": "Seychelles Islands",
+      "location_name": "Victoria",
+      "latitude": -4.6167,
+      "longitude": 55.45,
+      "timezone": "Indian/Mahe",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Sierra Leone / Freetown",
+      "country": "Sierra Leone",
+      "location_name": "Freetown",
+      "latitude": 8.49,
+      "longitude": -13.2342,
+      "timezone": "Africa/Freetown",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Singapore / Singapore",
+      "country": "Singapore",
+      "location_name": "Singapore",
+      "latitude": 1.2931,
+      "longitude": 103.8558,
+      "timezone": "Asia/Singapore",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Slovakia / Bratislava",
+      "country": "Slovakia",
+      "location_name": "Bratislava",
+      "latitude": 48.15,
+      "longitude": 17.1167,
+      "timezone": "Europe/Bratislava",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Slovenia / Ljubljana",
+      "country": "Slovenia",
+      "location_name": "Ljubljana",
+      "latitude": 46.0553,
+      "longitude": 14.5144,
+      "timezone": "Europe/Ljubljana",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Solomon Islands / Honiara",
+      "country": "Solomon Islands",
+      "location_name": "Honiara",
+      "latitude": -9.4333,
+      "longitude": 159.95,
+      "timezone": "Pacific/Guadalcanal",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Somalia / Mogadishu",
+      "country": "Somalia",
+      "location_name": "Mogadishu",
+      "latitude": 2.0667,
+      "longitude": 45.3667,
+      "timezone": "Africa/Mogadishu",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "South Africa / Pretoria",
+      "country": "South Africa",
+      "location_name": "Pretoria",
+      "latitude": -25.7469,
+      "longitude": 28.188,
+      "timezone": "Africa/Johannesburg",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "South Korea / Seoul",
+      "country": "South Korea",
+      "location_name": "Seoul",
+      "latitude": 37.5664,
+      "longitude": 126.9997,
+      "timezone": "Asia/Seoul",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Spain / Madrid",
+      "country": "Spain",
+      "location_name": "Madrid",
+      "latitude": 40.4,
+      "longitude": -3.6833,
+      "timezone": "Europe/Madrid",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Sri Lanka / Colombo",
+      "country": "Sri Lanka",
+      "location_name": "Colombo",
+      "latitude": 6.9319,
+      "longitude": 79.8478,
+      "timezone": "Asia/Colombo",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Sudan / Juba",
+      "country": "Sudan",
+      "location_name": "Juba",
+      "latitude": 12.15,
+      "longitude": 24.45,
+      "timezone": "Africa/Khartoum",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Sudan / Khartoum",
+      "country": "Sudan",
+      "location_name": "Khartoum",
+      "latitude": 15.5881,
+      "longitude": 32.5342,
+      "timezone": "Africa/Khartoum",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Suriname / Paramaribo",
+      "country": "Suriname",
+      "location_name": "Paramaribo",
+      "latitude": 5.8333,
+      "longitude": -55.1667,
+      "timezone": "America/Paramaribo",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Swaziland / Mbabane",
+      "country": "Swaziland",
+      "location_name": "Mbabane",
+      "latitude": -26.3167,
+      "longitude": 31.1333,
+      "timezone": "Africa/Mbabane",
+      "observation_count": 745,
+      "last_observed_utc": "2026-06-04T06:00:00Z"
+    },
+    {
+      "city_id": "Sweden / Stockholm",
+      "country": "Sweden",
+      "location_name": "Stockholm",
+      "latitude": 59.3333,
+      "longitude": 18.05,
+      "timezone": "Europe/Stockholm",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Switzerland / Bern",
+      "country": "Switzerland",
+      "location_name": "Bern",
+      "latitude": 46.9167,
+      "longitude": 7.4667,
+      "timezone": "Europe/Zurich",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Syria / Damascus",
+      "country": "Syria",
+      "location_name": "Damascus",
+      "latitude": 33.5,
+      "longitude": 36.3,
+      "timezone": "Asia/Damascus",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Tajikistan / Dushanbe",
+      "country": "Tajikistan",
+      "location_name": "Dushanbe",
+      "latitude": 38.56,
+      "longitude": 68.7739,
+      "timezone": "Asia/Dushanbe",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Tanzania / Dodoma",
+      "country": "Tanzania",
+      "location_name": "Dodoma",
+      "latitude": -6.1833,
+      "longitude": 35.75,
+      "timezone": "Africa/Dar_es_Salaam",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Thailand / Bangkok",
+      "country": "Thailand",
+      "location_name": "Bangkok",
+      "latitude": 13.75,
+      "longitude": 100.5167,
+      "timezone": "Asia/Bangkok",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Thailand / Nan",
+      "country": "Thailand",
+      "location_name": "Nan",
+      "latitude": 18.7833,
+      "longitude": 100.7833,
+      "timezone": "Asia/Bangkok",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Timor-Leste / Dili",
+      "country": "Timor-Leste",
+      "location_name": "Dili",
+      "latitude": -8.5586,
+      "longitude": 125.5736,
+      "timezone": "Asia/Dili",
+      "observation_count": 874,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Tonga / Nuku`Aloia",
+      "country": "Tonga",
+      "location_name": "Nuku`Aloia",
+      "latitude": -21.1333,
+      "longitude": -175.2,
+      "timezone": "Pacific/Tongatapu",
+      "observation_count": 874,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Trinidad and Tobago / Port Of Spain",
+      "country": "Trinidad and Tobago",
+      "location_name": "Port Of Spain",
+      "latitude": 10.65,
+      "longitude": -61.5167,
+      "timezone": "America/Port_of_Spain",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Tunisia / Tunis",
+      "country": "Tunisia",
+      "location_name": "Tunis",
+      "latitude": 36.8028,
+      "longitude": 10.1797,
+      "timezone": "Africa/Tunis",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Turkey / Ankara",
+      "country": "Turkey",
+      "location_name": "Ankara",
+      "latitude": 39.9272,
+      "longitude": 32.8644,
+      "timezone": "Europe/Istanbul",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Turkey / Yaren",
+      "country": "Turkey",
+      "location_name": "Yaren",
+      "latitude": 39.55,
+      "longitude": 27.6167,
+      "timezone": "Europe/Istanbul",
+      "observation_count": 875,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Turkmenistan / Ashgabat",
+      "country": "Turkmenistan",
+      "location_name": "Ashgabat",
+      "latitude": 37.95,
+      "longitude": 58.3833,
+      "timezone": "Asia/Ashgabat",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Tuvalu / Funafuti",
+      "country": "Tuvalu",
+      "location_name": "Funafuti",
+      "latitude": -8.5167,
+      "longitude": 179.2167,
+      "timezone": "Pacific/Funafuti",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Uganda / Kampala",
+      "country": "Uganda",
+      "location_name": "Kampala",
+      "latitude": 0.3156,
+      "longitude": 32.5656,
+      "timezone": "Africa/Kampala",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Ukraine / Kyiv",
+      "country": "Ukraine",
+      "location_name": "Kyiv",
+      "latitude": 50.4333,
+      "longitude": 30.5167,
+      "timezone": "Europe/Kyiv",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "United Arab Emirates / Abu Dhabi",
+      "country": "United Arab Emirates",
+      "location_name": "Abu Dhabi",
+      "latitude": 24.4667,
+      "longitude": 54.3667,
+      "timezone": "Asia/Dubai",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "United Kingdom / London",
+      "country": "United Kingdom",
+      "location_name": "London",
+      "latitude": 51.5171,
+      "longitude": -0.1062,
+      "timezone": "Europe/London",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "United States of America / Washington Harbor",
+      "country": "United States of America",
+      "location_name": "Washington Harbor",
+      "latitude": 48.0792,
+      "longitude": -123.0439,
+      "timezone": "America/Los_Angeles",
+      "observation_count": 852,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Uruguay / Montevideo",
+      "country": "Uruguay",
+      "location_name": "Montevideo",
+      "latitude": -34.8581,
+      "longitude": -56.1708,
+      "timezone": "America/Montevideo",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Uzbekistan / Tashkent",
+      "country": "Uzbekistan",
+      "location_name": "Tashkent",
+      "latitude": 41.3167,
+      "longitude": 69.25,
+      "timezone": "Asia/Tashkent",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Vanuatu / Port Vila",
+      "country": "Vanuatu",
+      "location_name": "Port Vila",
+      "latitude": -17.7333,
+      "longitude": 168.3167,
+      "timezone": "Pacific/Efate",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:45:00Z"
+    },
+    {
+      "city_id": "Vatican City / Vatican City",
+      "country": "Vatican City",
+      "location_name": "Vatican City",
+      "latitude": 41.904,
+      "longitude": 12.453,
+      "timezone": "Europe/Vatican",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Venezuela / Caracas",
+      "country": "Venezuela",
+      "location_name": "Caracas",
+      "latitude": 10.5,
+      "longitude": -66.9167,
+      "timezone": "America/Caracas",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Vietnam / Ban Lom",
+      "country": "Vietnam",
+      "location_name": "Ban Lom",
+      "latitude": 21.1333,
+      "longitude": 104.7,
+      "timezone": "Asia/Bangkok",
+      "observation_count": 411,
+      "last_observed_utc": "2025-08-20T09:30:00Z"
+    },
+    {
+      "city_id": "Vietnam / Hanoi",
+      "country": "Vietnam",
+      "location_name": "Hanoi",
+      "latitude": 21.0333,
+      "longitude": 105.85,
+      "timezone": "Asia/Bangkok",
+      "observation_count": 877,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Yemen / Sanaa",
+      "country": "Yemen",
+      "location_name": "Sanaa",
+      "latitude": 15.3547,
+      "longitude": 44.2067,
+      "timezone": "Asia/Aden",
+      "observation_count": 879,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Zambia / Lusaka",
+      "country": "Zambia",
+      "location_name": "Lusaka",
+      "latitude": -15.4167,
+      "longitude": 28.2833,
+      "timezone": "Africa/Lusaka",
+      "observation_count": 878,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    },
+    {
+      "city_id": "Zimbabwe / Harare",
+      "country": "Zimbabwe",
+      "location_name": "Harare",
+      "latitude": -17.8178,
+      "longitude": 31.0447,
+      "timezone": "Africa/Harare",
+      "observation_count": 876,
+      "last_observed_utc": "2026-10-13T05:30:00Z"
+    }
+  ],
+  "models_by_target": {
+    "temperature_celsius": {
+      "target_variable": "temperature_celsius",
+      "horizon": "24h",
+      "selected_model": "xgboost",
+      "best_ml_candidate": "xgboost",
+      "beats_all_baselines_on_test": true,
+      "artifact_file": "forecaster_temperature_celsius_24h.joblib",
+      "artifact_sha256": "287c937ceea8ada844c7bd3fd0b27ff082eeca1838177bea2a9a0d45a1072650",
+      "uncertainty": {
+        "val_residual_std": 2.2432,
+        "empirical_90pct_interval_offsets": [
+          -3.8053,
+          3.3625
+        ]
+      },
+      "splits": {
+        "train_rows": 116022,
+        "val_rows": 24656,
+        "test_rows": 24087,
+        "train_range_utc": [
+          "2024-05-16T14:00:00+00:00",
+          "2026-01-15T07:15:00+00:00"
+        ],
+        "val_range_utc": [
+          "2026-01-17T07:15:00+00:00",
+          "2026-06-03T06:00:00+00:00"
+        ],
+        "test_range_utc": [
+          "2026-06-05T06:00:00+00:00",
+          "2026-10-13T05:45:00+00:00"
+        ],
+        "gap_hours_train_val": 48.0,
+        "gap_hours_val_test": 48.0
+      },
+      "benchmarks": {
+        "persistence_baseline": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 1.7025,
+            "rmse": 2.5074,
+            "medae": 1.1,
+            "r2": 0.9372,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 1.5097,
+            "rmse": 2.4867,
+            "medae": 0.9,
+            "r2": 0.8754,
+            "mape_pct": null
+          }
+        },
+        "city_month_mean_baseline": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 3.6097,
+            "rmse": 4.7232,
+            "medae": 2.8633,
+            "r2": 0.7771,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 3.6595,
+            "rmse": 4.8672,
+            "medae": 2.7966,
+            "r2": 0.5228,
+            "mape_pct": null
+          }
+        },
+        "ridge_regression": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 1.5872,
+            "rmse": 2.2593,
+            "medae": 1.0923,
+            "r2": 0.949,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 1.4383,
+            "rmse": 2.2595,
+            "medae": 0.9548,
+            "r2": 0.8972,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "temperature_celsius",
+              "importance": 0.3197
+            },
+            {
+              "feature": "roll7_mean_temp",
+              "importance": 0.1318
+            },
+            {
+              "feature": "target_sin_hour",
+              "importance": 0.07094
+            },
+            {
+              "feature": "origin_sin_hour",
+              "importance": 0.06438
+            },
+            {
+              "feature": "feels_like_celsius",
+              "importance": 0.05983
+            },
+            {
+              "feature": "origin_cos_hour",
+              "importance": 0.05163
+            },
+            {
+              "feature": "target_cos_hour",
+              "importance": 0.05149
+            },
+            {
+              "feature": "lag1_feels_like_c",
+              "importance": 0.03306
+            },
+            {
+              "feature": "humidity",
+              "importance": 0.03238
+            },
+            {
+              "feature": "lag1_temperature_c",
+              "importance": 0.03063
+            },
+            {
+              "feature": "wind_kph",
+              "importance": 0.02234
+            },
+            {
+              "feature": "abs_latitude",
+              "importance": 0.01668
+            },
+            {
+              "feature": "daylight_minutes",
+              "importance": 0.01303
+            },
+            {
+              "feature": "roll7_mean_wind_kph",
+              "importance": 0.0125
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.01115
+            }
+          ]
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 1.5618,
+            "rmse": 2.244,
+            "medae": 1.0607,
+            "r2": 0.9497,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 1.483,
+            "rmse": 2.3004,
+            "medae": 0.9975,
+            "r2": 0.8934,
+            "mape_pct": null
+          },
+          "feature_importance_top15": []
+        },
+        "random_forest": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 1.581,
+            "rmse": 2.2724,
+            "medae": 1.0687,
+            "r2": 0.9484,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 1.4643,
+            "rmse": 2.3071,
+            "medae": 0.9624,
+            "r2": 0.8928,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "temperature_celsius",
+              "importance": 0.48403
+            },
+            {
+              "feature": "feels_like_celsius",
+              "importance": 0.37962
+            },
+            {
+              "feature": "roll3_mean_temp",
+              "importance": 0.10328
+            },
+            {
+              "feature": "roll7_mean_temp",
+              "importance": 0.01794
+            },
+            {
+              "feature": "daylight_minutes",
+              "importance": 0.00125
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.00099
+            },
+            {
+              "feature": "pressure_diff_1d",
+              "importance": 0.00083
+            },
+            {
+              "feature": "roll7_std_temp",
+              "importance": 0.00082
+            },
+            {
+              "feature": "target_cos_doy",
+              "importance": 0.0006
+            },
+            {
+              "feature": "roll7_mean_humidity",
+              "importance": 0.00056
+            },
+            {
+              "feature": "lag3_temperature_c",
+              "importance": 0.00053
+            },
+            {
+              "feature": "abs_latitude",
+              "importance": 0.00052
+            },
+            {
+              "feature": "canonical_latitude",
+              "importance": 0.0005
+            },
+            {
+              "feature": "uv_index",
+              "importance": 0.00048
+            },
+            {
+              "feature": "roll3_std_temp",
+              "importance": 0.00044
+            }
+          ]
+        },
+        "xgboost": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 1.5615,
+            "rmse": 2.2438,
+            "medae": 1.0616,
+            "r2": 0.9497,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 1.4776,
+            "rmse": 2.2991,
+            "medae": 0.9991,
+            "r2": 0.8935,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "feels_like_celsius",
+              "importance": 0.51644
+            },
+            {
+              "feature": "roll3_mean_temp",
+              "importance": 0.20908
+            },
+            {
+              "feature": "temperature_celsius",
+              "importance": 0.15638
+            },
+            {
+              "feature": "roll7_mean_temp",
+              "importance": 0.0875
+            },
+            {
+              "feature": "daylight_minutes",
+              "importance": 0.00144
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.00123
+            },
+            {
+              "feature": "pressure_diff_1d",
+              "importance": 0.00118
+            },
+            {
+              "feature": "lag3_temperature_c",
+              "importance": 0.00117
+            },
+            {
+              "feature": "abs_latitude",
+              "importance": 0.00117
+            },
+            {
+              "feature": "uv_index",
+              "importance": 0.00105
+            },
+            {
+              "feature": "target_cos_doy",
+              "importance": 0.00105
+            },
+            {
+              "feature": "cloud",
+              "importance": 0.00099
+            },
+            {
+              "feature": "canonical_latitude",
+              "importance": 0.00098
+            },
+            {
+              "feature": "canonical_longitude",
+              "importance": 0.00097
+            },
+            {
+              "feature": "target_sin_hour",
+              "importance": 0.00095
+            }
+          ]
+        }
+      },
+      "per_city_evaluation": {
+        "evaluated_cities_count": 186,
+        "best_5_cities_by_rmse": [
+          {
+            "city_id": "Maldives / Dhidhdhoo",
+            "n_samples": 130,
+            "mae": 0.2915,
+            "rmse": 0.4039,
+            "medae": 0.2052,
+            "r2": 0.0967,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Saint Kitts and Nevis / Basseterre",
+            "n_samples": 130,
+            "mae": 0.3785,
+            "rmse": 0.497,
+            "medae": 0.297,
+            "r2": 0.2222,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Saint Vincent and the Grenadines / Kingstown",
+            "n_samples": 130,
+            "mae": 0.3412,
+            "rmse": 0.6335,
+            "medae": 0.2264,
+            "r2": 0.2791,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Antigua and Barbuda / Saint John's",
+            "n_samples": 130,
+            "mae": 0.4217,
+            "rmse": 0.6377,
+            "medae": 0.2733,
+            "r2": 0.1811,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Kiribati / Tarawa",
+            "n_samples": 130,
+            "mae": 0.4234,
+            "rmse": 0.6597,
+            "medae": 0.3063,
+            "r2": -0.0663,
+            "mape_pct": null
+          }
+        ],
+        "challenging_5_cities_by_rmse": [
+          {
+            "city_id": "Mongolia / Ulaanbaatar",
+            "n_samples": 130,
+            "mae": 3.5648,
+            "rmse": 4.516,
+            "medae": 3.1764,
+            "r2": 0.5707,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Kazakhstan / Astana",
+            "n_samples": 128,
+            "mae": 3.1967,
+            "rmse": 4.4596,
+            "medae": 2.6048,
+            "r2": 0.6211,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Kyrghyzstan / Bishkek",
+            "n_samples": 130,
+            "mae": 2.5427,
+            "rmse": 4.1308,
+            "medae": 1.7718,
+            "r2": 0.6977,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Namibia / Windhoek",
+            "n_samples": 130,
+            "mae": 2.7158,
+            "rmse": 3.8401,
+            "medae": 2.0514,
+            "r2": 0.664,
+            "mape_pct": null
+          },
+          {
+            "city_id": "China / Beijing",
+            "n_samples": 130,
+            "mae": 2.4296,
+            "rmse": 3.8269,
+            "medae": 1.558,
+            "r2": 0.2643,
+            "mape_pct": null
+          }
+        ]
+      },
+      "arima_benchmark_sample": [
+        {
+          "city_id": "Albania / Tirana",
+          "test_samples": 130,
+          "arima_1_1_1": {
+            "n_samples": 130,
+            "mae": 1.8666,
+            "rmse": 2.8672,
+            "medae": 1.2323,
+            "r2": 0.5324,
+            "mape_pct": null
+          },
+          "persistence_same_window": {
+            "n_samples": 130,
+            "mae": 1.6992,
+            "rmse": 2.485,
+            "medae": 1.1,
+            "r2": 0.6488,
+            "mape_pct": null
+          }
+        },
+        {
+          "city_id": "Algeria / Algiers",
+          "test_samples": 130,
+          "arima_1_1_1": {
+            "n_samples": 130,
+            "mae": 1.8552,
+            "rmse": 2.9565,
+            "medae": 1.3175,
+            "r2": 0.1182,
+            "mape_pct": null
+          },
+          "persistence_same_window": {
+            "n_samples": 130,
+            "mae": 1.5969,
+            "rmse": 2.7506,
+            "medae": 0.9,
+            "r2": 0.2367,
+            "mape_pct": null
+          }
+        },
+        {
+          "city_id": "Andorra / Andorra La Vella",
+          "test_samples": 130,
+          "arima_1_1_1": {
+            "n_samples": 130,
+            "mae": 2.0876,
+            "rmse": 3.0457,
+            "medae": 1.3864,
+            "r2": 0.2492,
+            "mape_pct": null
+          },
+          "persistence_same_window": {
+            "n_samples": 130,
+            "mae": 2.0931,
+            "rmse": 2.8851,
+            "medae": 1.4,
+            "r2": 0.3263,
+            "mape_pct": null
+          }
+        }
+      ]
+    },
+    "feels_like_celsius": {
+      "target_variable": "feels_like_celsius",
+      "horizon": "24h",
+      "selected_model": "persistence_baseline",
+      "best_ml_candidate": "hist_gradient_boosting",
+      "beats_all_baselines_on_test": false,
+      "artifact_file": "forecaster_feels_like_celsius_24h.joblib",
+      "artifact_sha256": "1646a1b7585ee847fec422101aaf62190777faac9d73d8edd74b516b3295cdf3",
+      "uncertainty": {
+        "val_residual_std": 3.2019,
+        "empirical_90pct_interval_offsets": [
+          -5.3,
+          5.0
+        ]
+      },
+      "splits": {
+        "train_rows": 116022,
+        "val_rows": 24656,
+        "test_rows": 24087,
+        "train_range_utc": [
+          "2024-05-16T14:00:00+00:00",
+          "2026-01-15T07:15:00+00:00"
+        ],
+        "val_range_utc": [
+          "2026-01-17T07:15:00+00:00",
+          "2026-06-03T06:00:00+00:00"
+        ],
+        "test_range_utc": [
+          "2026-06-05T06:00:00+00:00",
+          "2026-10-13T05:45:00+00:00"
+        ],
+        "gap_hours_train_val": 48.0,
+        "gap_hours_val_test": 48.0
+      },
+      "benchmarks": {
+        "persistence_baseline": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 2.1879,
+            "rmse": 3.2021,
+            "medae": 1.4,
+            "r2": 0.9305,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 2.1388,
+            "rmse": 3.4922,
+            "medae": 1.2,
+            "r2": 0.8479,
+            "mape_pct": null
+          }
+        },
+        "city_month_mean_baseline": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 4.2504,
+            "rmse": 5.4892,
+            "medae": 3.4742,
+            "r2": 0.7959,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 5.135,
+            "rmse": 6.6203,
+            "medae": 4.1683,
+            "r2": 0.4534,
+            "mape_pct": null
+          }
+        },
+        "ridge_regression": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 2.0609,
+            "rmse": 2.892,
+            "medae": 1.4348,
+            "r2": 0.9433,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 2.111,
+            "rmse": 3.1674,
+            "medae": 1.4704,
+            "r2": 0.8749,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "lag1_temperature_c",
+              "importance": 0.13681
+            },
+            {
+              "feature": "lag1_feels_like_c",
+              "importance": 0.12738
+            },
+            {
+              "feature": "feels_like_celsius",
+              "importance": 0.12523
+            },
+            {
+              "feature": "roll7_mean_temp",
+              "importance": 0.11137
+            },
+            {
+              "feature": "temperature_celsius",
+              "importance": 0.1105
+            },
+            {
+              "feature": "target_sin_hour",
+              "importance": 0.05927
+            },
+            {
+              "feature": "origin_sin_hour",
+              "importance": 0.05099
+            },
+            {
+              "feature": "humidity",
+              "importance": 0.04136
+            },
+            {
+              "feature": "target_cos_hour",
+              "importance": 0.03895
+            },
+            {
+              "feature": "origin_cos_hour",
+              "importance": 0.03739
+            },
+            {
+              "feature": "lag1_humidity",
+              "importance": 0.02288
+            },
+            {
+              "feature": "abs_latitude",
+              "importance": 0.02026
+            },
+            {
+              "feature": "wind_kph",
+              "importance": 0.01887
+            },
+            {
+              "feature": "daylight_minutes",
+              "importance": 0.01213
+            },
+            {
+              "feature": "gust_kph",
+              "importance": 0.01066
+            }
+          ]
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 2.0111,
+            "rmse": 2.8431,
+            "medae": 1.3894,
+            "r2": 0.9452,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 2.173,
+            "rmse": 3.2502,
+            "medae": 1.4821,
+            "r2": 0.8683,
+            "mape_pct": null
+          },
+          "feature_importance_top15": []
+        },
+        "random_forest": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 2.0325,
+            "rmse": 2.8771,
+            "medae": 1.3953,
+            "r2": 0.9439,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 2.2127,
+            "rmse": 3.3472,
+            "medae": 1.4876,
+            "r2": 0.8603,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "feels_like_celsius",
+              "importance": 0.81073
+            },
+            {
+              "feature": "temperature_celsius",
+              "importance": 0.15078
+            },
+            {
+              "feature": "roll7_mean_temp",
+              "importance": 0.01352
+            },
+            {
+              "feature": "lag1_feels_like_c",
+              "importance": 0.00478
+            },
+            {
+              "feature": "roll3_mean_temp",
+              "importance": 0.00241
+            },
+            {
+              "feature": "humidity",
+              "importance": 0.00138
+            },
+            {
+              "feature": "daylight_minutes",
+              "importance": 0.00138
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.00115
+            },
+            {
+              "feature": "roll7_sum_precip_mm",
+              "importance": 0.00082
+            },
+            {
+              "feature": "pressure_diff_1d",
+              "importance": 0.00079
+            },
+            {
+              "feature": "lag3_temperature_c",
+              "importance": 0.00073
+            },
+            {
+              "feature": "roll7_std_temp",
+              "importance": 0.00073
+            },
+            {
+              "feature": "target_cos_doy",
+              "importance": 0.00066
+            },
+            {
+              "feature": "canonical_longitude",
+              "importance": 0.00066
+            },
+            {
+              "feature": "abs_latitude",
+              "importance": 0.00058
+            }
+          ]
+        },
+        "xgboost": {
+          "val": {
+            "n_samples": 24656,
+            "mae": 2.0138,
+            "rmse": 2.8464,
+            "medae": 1.3898,
+            "r2": 0.9451,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 2.1883,
+            "rmse": 3.2767,
+            "medae": 1.4939,
+            "r2": 0.8661,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "feels_like_celsius",
+              "importance": 0.50838
+            },
+            {
+              "feature": "roll3_mean_temp",
+              "importance": 0.20044
+            },
+            {
+              "feature": "temperature_celsius",
+              "importance": 0.16057
+            },
+            {
+              "feature": "roll7_mean_temp",
+              "importance": 0.05656
+            },
+            {
+              "feature": "lag1_feels_like_c",
+              "importance": 0.03228
+            },
+            {
+              "feature": "humidity",
+              "importance": 0.00223
+            },
+            {
+              "feature": "daylight_minutes",
+              "importance": 0.00206
+            },
+            {
+              "feature": "lag3_temperature_c",
+              "importance": 0.00174
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.00173
+            },
+            {
+              "feature": "roll7_sum_precip_mm",
+              "importance": 0.0017
+            },
+            {
+              "feature": "abs_latitude",
+              "importance": 0.00162
+            },
+            {
+              "feature": "pressure_diff_1d",
+              "importance": 0.00153
+            },
+            {
+              "feature": "cloud",
+              "importance": 0.00149
+            },
+            {
+              "feature": "uv_index",
+              "importance": 0.0014
+            },
+            {
+              "feature": "roll7_mean_humidity",
+              "importance": 0.00138
+            }
+          ]
+        }
+      },
+      "per_city_evaluation": {
+        "evaluated_cities_count": 186,
+        "best_5_cities_by_rmse": [
+          {
+            "city_id": "Maldives / Dhidhdhoo",
+            "n_samples": 130,
+            "mae": 0.7415,
+            "rmse": 0.9985,
+            "medae": 0.5,
+            "r2": -0.3495,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Gabon / Libreville",
+            "n_samples": 130,
+            "mae": 0.68,
+            "rmse": 1.1149,
+            "medae": 0.4,
+            "r2": 0.946,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Venezuela / Caracas",
+            "n_samples": 130,
+            "mae": 0.8623,
+            "rmse": 1.1484,
+            "medae": 0.7,
+            "r2": 0.911,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Guatemala / Guatemala City",
+            "n_samples": 130,
+            "mae": 0.8546,
+            "rmse": 1.4079,
+            "medae": 0.6,
+            "r2": 0.435,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Yemen / Sanaa",
+            "n_samples": 130,
+            "mae": 1.1138,
+            "rmse": 1.4151,
+            "medae": 0.9,
+            "r2": 0.6955,
+            "mape_pct": null
+          }
+        ],
+        "challenging_5_cities_by_rmse": [
+          {
+            "city_id": "North Korea / Pyongyang",
+            "n_samples": 128,
+            "mae": 4.0773,
+            "rmse": 6.6008,
+            "medae": 2.3,
+            "r2": 0.2379,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Vietnam / Hanoi",
+            "n_samples": 130,
+            "mae": 4.5577,
+            "rmse": 6.1832,
+            "medae": 3.5,
+            "r2": -0.3063,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Senegal / Dakar",
+            "n_samples": 130,
+            "mae": 3.6838,
+            "rmse": 5.5793,
+            "medae": 1.7,
+            "r2": -0.1238,
+            "mape_pct": null
+          },
+          {
+            "city_id": "India / New Delhi",
+            "n_samples": 130,
+            "mae": 3.3592,
+            "rmse": 5.386,
+            "medae": 2.05,
+            "r2": -0.0569,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Benin / Porto-Novo",
+            "n_samples": 130,
+            "mae": 3.1054,
+            "rmse": 5.3706,
+            "medae": 0.7,
+            "r2": -0.595,
+            "mape_pct": null
+          }
+        ]
+      },
+      "arima_benchmark_sample": []
+    },
+    "humidity": {
+      "target_variable": "humidity",
+      "horizon": "24h",
+      "selected_model": "xgboost",
+      "best_ml_candidate": "xgboost",
+      "beats_all_baselines_on_test": true,
+      "artifact_file": "forecaster_humidity_24h.joblib",
+      "artifact_sha256": "902d64ea71c4f82721cef7433192f820da940d13a4bb9155d81cd041be4924c4",
+      "uncertainty": {
+        "val_residual_std": 10.7982,
+        "empirical_90pct_interval_offsets": [
+          -17.8372,
+          16.669
+        ]
+      },
+      "splits": {
+        "train_rows": 116022,
+        "val_rows": 24658,
+        "test_rows": 24087,
+        "train_range_utc": [
+          "2024-05-16T14:00:00+00:00",
+          "2026-01-15T07:15:00+00:00"
+        ],
+        "val_range_utc": [
+          "2026-01-17T07:15:00+00:00",
+          "2026-06-03T06:00:00+00:00"
+        ],
+        "test_range_utc": [
+          "2026-06-05T06:00:00+00:00",
+          "2026-10-13T05:45:00+00:00"
+        ],
+        "gap_hours_train_val": 48.0,
+        "gap_hours_val_test": 48.0
+      },
+      "benchmarks": {
+        "persistence_baseline": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 8.6152,
+            "rmse": 12.6667,
+            "medae": 6.0,
+            "r2": 0.6668,
+            "mape_pct": 15.3158
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 7.9317,
+            "rmse": 11.672,
+            "medae": 5.0,
+            "r2": 0.6983,
+            "mape_pct": 14.0816
+          }
+        },
+        "city_month_mean_baseline": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 13.5604,
+            "rmse": 17.6694,
+            "medae": 10.5459,
+            "r2": 0.3517,
+            "mape_pct": 22.2792
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 12.6394,
+            "rmse": 16.7917,
+            "medae": 9.4483,
+            "r2": 0.3757,
+            "mape_pct": 21.3426
+          }
+        },
+        "ridge_regression": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 7.8674,
+            "rmse": 10.9476,
+            "medae": 5.6124,
+            "r2": 0.7511,
+            "mape_pct": 15.2303
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 7.3482,
+            "rmse": 10.2292,
+            "medae": 5.2415,
+            "r2": 0.7683,
+            "mape_pct": 13.9234
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "humidity",
+              "importance": 0.15604
+            },
+            {
+              "feature": "roll7_mean_humidity",
+              "importance": 0.14169
+            },
+            {
+              "feature": "feels_like_celsius",
+              "importance": 0.11218
+            },
+            {
+              "feature": "temperature_celsius",
+              "importance": 0.07888
+            },
+            {
+              "feature": "target_sin_hour",
+              "importance": 0.07657
+            },
+            {
+              "feature": "origin_sin_hour",
+              "importance": 0.06425
+            },
+            {
+              "feature": "target_cos_hour",
+              "importance": 0.05586
+            },
+            {
+              "feature": "origin_cos_hour",
+              "importance": 0.05238
+            },
+            {
+              "feature": "roll7_mean_temp",
+              "importance": 0.05111
+            },
+            {
+              "feature": "roll3_mean_temp",
+              "importance": 0.03137
+            },
+            {
+              "feature": "lag1_feels_like_c",
+              "importance": 0.02858
+            },
+            {
+              "feature": "lag1_temperature_c",
+              "importance": 0.02616
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.0121
+            },
+            {
+              "feature": "uv_index",
+              "importance": 0.01119
+            },
+            {
+              "feature": "lag2_temperature_c",
+              "importance": 0.0105
+            }
+          ]
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 7.7862,
+            "rmse": 10.8025,
+            "medae": 5.5655,
+            "r2": 0.7577,
+            "mape_pct": 14.7803
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 7.1961,
+            "rmse": 10.057,
+            "medae": 5.0372,
+            "r2": 0.776,
+            "mape_pct": 13.7901
+          },
+          "feature_importance_top15": []
+        },
+        "random_forest": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 7.8388,
+            "rmse": 10.9271,
+            "medae": 5.5844,
+            "r2": 0.7521,
+            "mape_pct": 14.788
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 7.2082,
+            "rmse": 10.1103,
+            "medae": 5.034,
+            "r2": 0.7737,
+            "mape_pct": 13.5894
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "humidity",
+              "importance": 0.76296
+            },
+            {
+              "feature": "roll7_mean_humidity",
+              "importance": 0.18666
+            },
+            {
+              "feature": "uv_index",
+              "importance": 0.00314
+            },
+            {
+              "feature": "pressure_diff_1d",
+              "importance": 0.0026
+            },
+            {
+              "feature": "canonical_longitude",
+              "importance": 0.00232
+            },
+            {
+              "feature": "roll7_std_temp",
+              "importance": 0.00228
+            },
+            {
+              "feature": "daylight_minutes",
+              "importance": 0.00222
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.00221
+            },
+            {
+              "feature": "air_quality_Ozone",
+              "importance": 0.00169
+            },
+            {
+              "feature": "roll3_std_temp",
+              "importance": 0.00168
+            },
+            {
+              "feature": "target_sin_doy",
+              "importance": 0.00167
+            },
+            {
+              "feature": "air_quality_PM2.5",
+              "importance": 0.00165
+            },
+            {
+              "feature": "temp_diff_1d",
+              "importance": 0.00159
+            },
+            {
+              "feature": "target_sin_hour",
+              "importance": 0.00151
+            },
+            {
+              "feature": "target_cos_doy",
+              "importance": 0.00148
+            }
+          ]
+        },
+        "xgboost": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 7.8027,
+            "rmse": 10.8013,
+            "medae": 5.6034,
+            "r2": 0.7577,
+            "mape_pct": 14.9542
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 7.2114,
+            "rmse": 10.0489,
+            "medae": 5.1045,
+            "r2": 0.7764,
+            "mape_pct": 14.0387
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "humidity",
+              "importance": 0.5617
+            },
+            {
+              "feature": "roll7_mean_humidity",
+              "importance": 0.17357
+            },
+            {
+              "feature": "lag1_humidity",
+              "importance": 0.12684
+            },
+            {
+              "feature": "target_sin_hour",
+              "importance": 0.00713
+            },
+            {
+              "feature": "uv_index",
+              "importance": 0.00672
+            },
+            {
+              "feature": "cloud",
+              "importance": 0.00571
+            },
+            {
+              "feature": "temp_diff_1d",
+              "importance": 0.00551
+            },
+            {
+              "feature": "target_cos_hour",
+              "importance": 0.00531
+            },
+            {
+              "feature": "pressure_diff_1d",
+              "importance": 0.00498
+            },
+            {
+              "feature": "canonical_longitude",
+              "importance": 0.00486
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.00464
+            },
+            {
+              "feature": "canonical_latitude",
+              "importance": 0.00424
+            },
+            {
+              "feature": "humidity_diff_1d",
+              "importance": 0.00404
+            },
+            {
+              "feature": "abs_latitude",
+              "importance": 0.00396
+            },
+            {
+              "feature": "origin_sin_hour",
+              "importance": 0.0039
+            }
+          ]
+        }
+      },
+      "per_city_evaluation": {
+        "evaluated_cities_count": 186,
+        "best_5_cities_by_rmse": [
+          {
+            "city_id": "Peru / Lima",
+            "n_samples": 130,
+            "mae": 1.7049,
+            "rmse": 2.2644,
+            "medae": 1.2448,
+            "r2": 0.0748,
+            "mape_pct": 2.0459
+          },
+          {
+            "city_id": "Maldives / Dhidhdhoo",
+            "n_samples": 130,
+            "mae": 2.0484,
+            "rmse": 2.7304,
+            "medae": 1.4965,
+            "r2": 0.3995,
+            "mape_pct": 2.6831
+          },
+          {
+            "city_id": "Gabon / Libreville",
+            "n_samples": 130,
+            "mae": 2.2212,
+            "rmse": 2.842,
+            "medae": 1.7602,
+            "r2": 0.3525,
+            "mape_pct": 2.6151
+          },
+          {
+            "city_id": "Cote d'Ivoire / Yamoussoukro",
+            "n_samples": 130,
+            "mae": 2.0687,
+            "rmse": 2.883,
+            "medae": 1.7019,
+            "r2": -0.1615,
+            "mape_pct": 2.1649
+          },
+          {
+            "city_id": "Panama / Panama City",
+            "n_samples": 130,
+            "mae": 2.2444,
+            "rmse": 2.9146,
+            "medae": 1.9213,
+            "r2": 0.0686,
+            "mape_pct": 2.4639
+          }
+        ],
+        "challenging_5_cities_by_rmse": [
+          {
+            "city_id": "Bolivia / Sucre",
+            "n_samples": 130,
+            "mae": 14.3929,
+            "rmse": 19.2105,
+            "medae": 10.7763,
+            "r2": -0.14,
+            "mape_pct": 33.8868
+          },
+          {
+            "city_id": "South Africa / Pretoria",
+            "n_samples": 130,
+            "mae": 14.0612,
+            "rmse": 16.8512,
+            "medae": 13.0724,
+            "r2": 0.4546,
+            "mape_pct": 29.402
+          },
+          {
+            "city_id": "Oman / Muscat",
+            "n_samples": 130,
+            "mae": 11.2968,
+            "rmse": 16.3211,
+            "medae": 6.5841,
+            "r2": 0.1854,
+            "mape_pct": 32.4388
+          },
+          {
+            "city_id": "Mongolia / Ulaanbaatar",
+            "n_samples": 130,
+            "mae": 11.6248,
+            "rmse": 16.0561,
+            "medae": 8.5934,
+            "r2": 0.0834,
+            "mape_pct": 25.3741
+          },
+          {
+            "city_id": "Serbia / Belgrade",
+            "n_samples": 130,
+            "mae": 12.8578,
+            "rmse": 15.8335,
+            "medae": 11.4113,
+            "r2": 0.3764,
+            "mape_pct": 26.9821
+          }
+        ]
+      },
+      "arima_benchmark_sample": []
+    },
+    "wind_kph": {
+      "target_variable": "wind_kph",
+      "horizon": "24h",
+      "selected_model": "xgboost",
+      "best_ml_candidate": "xgboost",
+      "beats_all_baselines_on_test": true,
+      "artifact_file": "forecaster_wind_kph_24h.joblib",
+      "artifact_sha256": "717ab9101ef457fba7b9f252a71575a13277aaf0d374dc0ce6325f0eb5b023a6",
+      "uncertainty": {
+        "val_residual_std": 5.4439,
+        "empirical_90pct_interval_offsets": [
+          -8.1348,
+          9.3283
+        ]
+      },
+      "splits": {
+        "train_rows": 116020,
+        "val_rows": 24658,
+        "test_rows": 24087,
+        "train_range_utc": [
+          "2024-05-16T14:00:00+00:00",
+          "2026-01-15T07:15:00+00:00"
+        ],
+        "val_range_utc": [
+          "2026-01-17T07:15:00+00:00",
+          "2026-06-03T06:00:00+00:00"
+        ],
+        "test_range_utc": [
+          "2026-06-05T06:00:00+00:00",
+          "2026-10-13T05:45:00+00:00"
+        ],
+        "gap_hours_train_val": 48.0,
+        "gap_hours_val_test": 48.0
+      },
+      "benchmarks": {
+        "persistence_baseline": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 4.3433,
+            "rmse": 6.5756,
+            "medae": 2.8,
+            "r2": 0.3438,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 4.093,
+            "rmse": 6.3598,
+            "medae": 2.5,
+            "r2": 0.3928,
+            "mape_pct": null
+          }
+        },
+        "city_month_mean_baseline": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 4.9421,
+            "rmse": 6.6078,
+            "medae": 3.85,
+            "r2": 0.3373,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 5.2806,
+            "rmse": 6.9122,
+            "medae": 4.3271,
+            "r2": 0.2827,
+            "mape_pct": null
+          }
+        },
+        "ridge_regression": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 3.9531,
+            "rmse": 5.5768,
+            "medae": 2.7272,
+            "r2": 0.528,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 3.7169,
+            "rmse": 5.4034,
+            "medae": 2.5502,
+            "r2": 0.5617,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "roll7_mean_wind_kph",
+              "importance": 0.19993
+            },
+            {
+              "feature": "wind_kph",
+              "importance": 0.13787
+            },
+            {
+              "feature": "target_sin_hour",
+              "importance": 0.08292
+            },
+            {
+              "feature": "origin_sin_hour",
+              "importance": 0.07126
+            },
+            {
+              "feature": "roll7_mean_temp",
+              "importance": 0.04896
+            },
+            {
+              "feature": "gust_kph",
+              "importance": 0.04612
+            },
+            {
+              "feature": "roll3_mean_temp",
+              "importance": 0.04139
+            },
+            {
+              "feature": "temperature_celsius",
+              "importance": 0.04005
+            },
+            {
+              "feature": "target_cos_hour",
+              "importance": 0.0311
+            },
+            {
+              "feature": "abs_latitude",
+              "importance": 0.02975
+            },
+            {
+              "feature": "pressure_diff_1d",
+              "importance": 0.02693
+            },
+            {
+              "feature": "humidity",
+              "importance": 0.02541
+            },
+            {
+              "feature": "lag1_pressure_mb",
+              "importance": 0.02254
+            },
+            {
+              "feature": "origin_cos_hour",
+              "importance": 0.02021
+            },
+            {
+              "feature": "lag1_wind_kph",
+              "importance": 0.02
+            }
+          ]
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 3.8405,
+            "rmse": 5.4545,
+            "medae": 2.6722,
+            "r2": 0.5485,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 3.6615,
+            "rmse": 5.2835,
+            "medae": 2.5627,
+            "r2": 0.5809,
+            "mape_pct": null
+          },
+          "feature_importance_top15": []
+        },
+        "random_forest": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 3.8666,
+            "rmse": 5.5031,
+            "medae": 2.7174,
+            "r2": 0.5404,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 3.657,
+            "rmse": 5.3071,
+            "medae": 2.5499,
+            "r2": 0.5772,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "wind_kph",
+              "importance": 0.58474
+            },
+            {
+              "feature": "roll7_mean_wind_kph",
+              "importance": 0.26209
+            },
+            {
+              "feature": "gust_kph",
+              "importance": 0.01153
+            },
+            {
+              "feature": "abs_latitude",
+              "importance": 0.00894
+            },
+            {
+              "feature": "canonical_latitude",
+              "importance": 0.00891
+            },
+            {
+              "feature": "lag1_wind_kph",
+              "importance": 0.00761
+            },
+            {
+              "feature": "roll7_std_temp",
+              "importance": 0.00727
+            },
+            {
+              "feature": "pressure_diff_1d",
+              "importance": 0.00652
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.00646
+            },
+            {
+              "feature": "daylight_minutes",
+              "importance": 0.00614
+            },
+            {
+              "feature": "air_quality_PM2.5",
+              "importance": 0.00519
+            },
+            {
+              "feature": "canonical_longitude",
+              "importance": 0.00501
+            },
+            {
+              "feature": "target_cos_doy",
+              "importance": 0.00472
+            },
+            {
+              "feature": "roll3_std_temp",
+              "importance": 0.00469
+            },
+            {
+              "feature": "target_sin_doy",
+              "importance": 0.00469
+            }
+          ]
+        },
+        "xgboost": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 3.8277,
+            "rmse": 5.4476,
+            "medae": 2.6568,
+            "r2": 0.5496,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 3.6532,
+            "rmse": 5.2767,
+            "medae": 2.5608,
+            "r2": 0.582,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "wind_kph",
+              "importance": 0.29933
+            },
+            {
+              "feature": "roll7_mean_wind_kph",
+              "importance": 0.23283
+            },
+            {
+              "feature": "gust_kph",
+              "importance": 0.06136
+            },
+            {
+              "feature": "abs_latitude",
+              "importance": 0.02159
+            },
+            {
+              "feature": "canonical_latitude",
+              "importance": 0.01749
+            },
+            {
+              "feature": "lag3_temperature_c",
+              "importance": 0.01494
+            },
+            {
+              "feature": "roll7_std_temp",
+              "importance": 0.0131
+            },
+            {
+              "feature": "canonical_longitude",
+              "importance": 0.013
+            },
+            {
+              "feature": "lag1_wind_kph",
+              "importance": 0.01275
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.01233
+            },
+            {
+              "feature": "pressure_diff_1d",
+              "importance": 0.01205
+            },
+            {
+              "feature": "target_cos_doy",
+              "importance": 0.01183
+            },
+            {
+              "feature": "precip_mm",
+              "importance": 0.01141
+            },
+            {
+              "feature": "air_quality_Ozone",
+              "importance": 0.0114
+            },
+            {
+              "feature": "air_quality_PM2.5",
+              "importance": 0.01128
+            }
+          ]
+        }
+      },
+      "per_city_evaluation": {
+        "evaluated_cities_count": 186,
+        "best_5_cities_by_rmse": [
+          {
+            "city_id": "Rwanda / Kigali",
+            "n_samples": 130,
+            "mae": 0.8394,
+            "rmse": 0.8937,
+            "medae": 0.7745,
+            "r2": -2.863,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Central African Republic / Bangui",
+            "n_samples": 130,
+            "mae": 0.8008,
+            "rmse": 1.0169,
+            "medae": 0.6416,
+            "r2": -0.2658,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Brazil / Bras",
+            "n_samples": 130,
+            "mae": 0.8037,
+            "rmse": 1.0327,
+            "medae": 0.668,
+            "r2": -0.3978,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Venezuela / Caracas",
+            "n_samples": 130,
+            "mae": 0.8686,
+            "rmse": 1.1267,
+            "medae": 0.6615,
+            "r2": 0.2073,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Ecuador / Quito",
+            "n_samples": 130,
+            "mae": 1.0118,
+            "rmse": 1.2344,
+            "medae": 0.8702,
+            "r2": 0.3384,
+            "mape_pct": null
+          }
+        ],
+        "challenging_5_cities_by_rmse": [
+          {
+            "city_id": "New Zealand / Wellington",
+            "n_samples": 130,
+            "mae": 11.4667,
+            "rmse": 13.9623,
+            "medae": 10.3877,
+            "r2": 0.0212,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Azerbaijan / Baku",
+            "n_samples": 130,
+            "mae": 9.6852,
+            "rmse": 12.4975,
+            "medae": 7.0441,
+            "r2": 0.0792,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Sudan / Khartoum",
+            "n_samples": 130,
+            "mae": 7.0496,
+            "rmse": 8.8656,
+            "medae": 5.6759,
+            "r2": -0.0207,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Estonia / Tallinn",
+            "n_samples": 130,
+            "mae": 6.4001,
+            "rmse": 8.1124,
+            "medae": 5.0582,
+            "r2": -0.0596,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Qatar / Doha",
+            "n_samples": 130,
+            "mae": 6.1352,
+            "rmse": 8.0064,
+            "medae": 4.8433,
+            "r2": 0.2441,
+            "mape_pct": null
+          }
+        ]
+      },
+      "arima_benchmark_sample": []
+    },
+    "precip_mm": {
+      "target_variable": "precip_mm",
+      "horizon": "24h",
+      "selected_model": "hist_gradient_boosting",
+      "best_ml_candidate": "hist_gradient_boosting",
+      "beats_all_baselines_on_test": true,
+      "artifact_file": "forecaster_precip_mm_24h.joblib",
+      "artifact_sha256": "1423fd2e39eadb75745f4da70f083aeb3ab6ce6a479a5062f6a05a9f45bd8293",
+      "uncertainty": {
+        "val_residual_std": 0.4312,
+        "empirical_90pct_interval_offsets": [
+          -0.2755,
+          0.3554
+        ]
+      },
+      "splits": {
+        "train_rows": 116022,
+        "val_rows": 24658,
+        "test_rows": 24087,
+        "train_range_utc": [
+          "2024-05-16T14:00:00+00:00",
+          "2026-01-15T07:15:00+00:00"
+        ],
+        "val_range_utc": [
+          "2026-01-17T07:15:00+00:00",
+          "2026-06-03T06:00:00+00:00"
+        ],
+        "test_range_utc": [
+          "2026-06-05T06:00:00+00:00",
+          "2026-10-13T05:45:00+00:00"
+        ],
+        "gap_hours_train_val": 48.0,
+        "gap_hours_val_test": 48.0
+      },
+      "benchmarks": {
+        "persistence_baseline": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 0.1513,
+            "rmse": 0.5868,
+            "medae": 0.0,
+            "r2": -0.7109,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 0.1954,
+            "rmse": 1.1382,
+            "medae": 0.0,
+            "r2": -0.7815,
+            "mape_pct": null
+          }
+        },
+        "city_month_mean_baseline": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 0.1623,
+            "rmse": 0.4502,
+            "medae": 0.057,
+            "r2": -0.0071,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 0.1929,
+            "rmse": 0.8447,
+            "medae": 0.0673,
+            "r2": 0.0187,
+            "mape_pct": null
+          }
+        },
+        "ridge_regression": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 0.1583,
+            "rmse": 0.4348,
+            "medae": 0.0843,
+            "r2": 0.0603,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 0.1849,
+            "rmse": 0.8338,
+            "medae": 0.0819,
+            "r2": 0.044,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "roll3_mean_temp",
+              "importance": 0.1186
+            },
+            {
+              "feature": "roll7_sum_precip_mm",
+              "importance": 0.09078
+            },
+            {
+              "feature": "feels_like_celsius",
+              "importance": 0.0784
+            },
+            {
+              "feature": "lag1_temperature_c",
+              "importance": 0.0722
+            },
+            {
+              "feature": "temperature_celsius",
+              "importance": 0.05874
+            },
+            {
+              "feature": "lag1_feels_like_c",
+              "importance": 0.04688
+            },
+            {
+              "feature": "lag2_temperature_c",
+              "importance": 0.0437
+            },
+            {
+              "feature": "target_sin_hour",
+              "importance": 0.04308
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.04087
+            },
+            {
+              "feature": "gust_kph",
+              "importance": 0.03523
+            },
+            {
+              "feature": "cloud",
+              "importance": 0.03237
+            },
+            {
+              "feature": "roll7_mean_wind_kph",
+              "importance": 0.032
+            },
+            {
+              "feature": "precip_mm",
+              "importance": 0.03113
+            },
+            {
+              "feature": "wind_kph",
+              "importance": 0.02602
+            },
+            {
+              "feature": "temp_diff_1d",
+              "importance": 0.02142
+            }
+          ]
+        },
+        "hist_gradient_boosting": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 0.1526,
+            "rmse": 0.4316,
+            "medae": 0.0664,
+            "r2": 0.0743,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 0.1829,
+            "rmse": 0.8379,
+            "medae": 0.0624,
+            "r2": 0.0345,
+            "mape_pct": null
+          },
+          "feature_importance_top15": []
+        },
+        "random_forest": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 0.1527,
+            "rmse": 0.433,
+            "medae": 0.0664,
+            "r2": 0.0682,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 0.181,
+            "rmse": 0.8358,
+            "medae": 0.0666,
+            "r2": 0.0394,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "roll7_sum_precip_mm",
+              "importance": 0.27263
+            },
+            {
+              "feature": "precip_mm",
+              "importance": 0.17541
+            },
+            {
+              "feature": "canonical_longitude",
+              "importance": 0.02827
+            },
+            {
+              "feature": "target_cos_doy",
+              "importance": 0.02695
+            },
+            {
+              "feature": "air_quality_Ozone",
+              "importance": 0.02412
+            },
+            {
+              "feature": "roll7_mean_wind_kph",
+              "importance": 0.02287
+            },
+            {
+              "feature": "roll7_mean_humidity",
+              "importance": 0.02149
+            },
+            {
+              "feature": "abs_latitude",
+              "importance": 0.02025
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.01995
+            },
+            {
+              "feature": "air_quality_PM2.5",
+              "importance": 0.01982
+            },
+            {
+              "feature": "feels_like_celsius",
+              "importance": 0.01922
+            },
+            {
+              "feature": "roll7_std_temp",
+              "importance": 0.0182
+            },
+            {
+              "feature": "target_sin_doy",
+              "importance": 0.01806
+            },
+            {
+              "feature": "daylight_minutes",
+              "importance": 0.01784
+            },
+            {
+              "feature": "origin_sin_hour",
+              "importance": 0.01666
+            }
+          ]
+        },
+        "xgboost": {
+          "val": {
+            "n_samples": 24658,
+            "mae": 0.1576,
+            "rmse": 0.4325,
+            "medae": 0.0766,
+            "r2": 0.0705,
+            "mape_pct": null
+          },
+          "test": {
+            "n_samples": 24087,
+            "mae": 0.187,
+            "rmse": 0.8413,
+            "medae": 0.0727,
+            "r2": 0.0267,
+            "mape_pct": null
+          },
+          "feature_importance_top15": [
+            {
+              "feature": "roll7_std_temp",
+              "importance": 0.07881
+            },
+            {
+              "feature": "precip_mm",
+              "importance": 0.07027
+            },
+            {
+              "feature": "roll7_sum_precip_mm",
+              "importance": 0.06691
+            },
+            {
+              "feature": "daylight_minutes",
+              "importance": 0.03779
+            },
+            {
+              "feature": "roll3_mean_temp",
+              "importance": 0.03684
+            },
+            {
+              "feature": "gust_kph",
+              "importance": 0.03489
+            },
+            {
+              "feature": "roll7_mean_temp",
+              "importance": 0.03337
+            },
+            {
+              "feature": "lag1_precip_mm",
+              "importance": 0.03133
+            },
+            {
+              "feature": "uv_index",
+              "importance": 0.03121
+            },
+            {
+              "feature": "target_sin_hour",
+              "importance": 0.02963
+            },
+            {
+              "feature": "target_cos_doy",
+              "importance": 0.02432
+            },
+            {
+              "feature": "lag1_temperature_c",
+              "importance": 0.02411
+            },
+            {
+              "feature": "lag3_temperature_c",
+              "importance": 0.02405
+            },
+            {
+              "feature": "feels_like_celsius",
+              "importance": 0.02402
+            },
+            {
+              "feature": "pressure_mb",
+              "importance": 0.0221
+            }
+          ]
+        }
+      },
+      "per_city_evaluation": {
+        "evaluated_cities_count": 186,
+        "best_5_cities_by_rmse": [
+          {
+            "city_id": "Kuwait / Kuwait City",
+            "n_samples": 130,
+            "mae": 0.0193,
+            "rmse": 0.0208,
+            "medae": 0.0159,
+            "r2": null,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Zimbabwe / Harare",
+            "n_samples": 130,
+            "mae": 0.0223,
+            "rmse": 0.0254,
+            "medae": 0.0191,
+            "r2": -64.637,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Zambia / Lusaka",
+            "n_samples": 130,
+            "mae": 0.0245,
+            "rmse": 0.0263,
+            "medae": 0.0225,
+            "r2": -904.289,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Afghanistan / Kabul",
+            "n_samples": 128,
+            "mae": 0.0249,
+            "rmse": 0.0266,
+            "medae": 0.0234,
+            "r2": -908.7979,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Namibia / Windhoek",
+            "n_samples": 130,
+            "mae": 0.0241,
+            "rmse": 0.0278,
+            "medae": 0.0178,
+            "r2": -38.1886,
+            "mape_pct": null
+          }
+        ],
+        "challenging_5_cities_by_rmse": [
+          {
+            "city_id": "Bahamas / Nassau",
+            "n_samples": 130,
+            "mae": 1.2063,
+            "rmse": 7.273,
+            "medae": 0.0722,
+            "r2": -0.0081,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Niger / Niamey",
+            "n_samples": 130,
+            "mae": 0.5489,
+            "rmse": 4.364,
+            "medae": 0.0893,
+            "r2": -0.0086,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Gambia / Banjul",
+            "n_samples": 130,
+            "mae": 0.7305,
+            "rmse": 2.671,
+            "medae": 0.2052,
+            "r2": -0.0207,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Canada / Ottawa",
+            "n_samples": 130,
+            "mae": 0.5285,
+            "rmse": 1.9938,
+            "medae": 0.1041,
+            "r2": -0.0224,
+            "mape_pct": null
+          },
+          {
+            "city_id": "Liberia / Monrovia",
+            "n_samples": 130,
+            "mae": 0.782,
+            "rmse": 1.8412,
+            "medae": 0.4088,
+            "r2": -0.0252,
+            "mape_pct": null
+          }
+        ]
+      },
+      "arima_benchmark_sample": []
+    }
+  }
+}

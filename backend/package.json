@@ -1,0 +1,46 @@
+{
+  "name": "climatecast-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prisma:generate": "prisma generate",
+    "prisma:validate": "prisma validate",
+    "prisma:push": "prisma db push",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:validate:pg": "prisma validate --schema prisma/postgresql/schema.prisma",
+    "prisma:generate:pg": "prisma generate --schema prisma/postgresql/schema.prisma",
+    "prisma:deploy:pg": "prisma migrate deploy --schema prisma/postgresql/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "axios": "^1.13.0",
+    "cors": "^2.8.6",
+    "csv-stringify": "^6.6.0",
+    "dotenv": "^17.2.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.3.0",
+    "helmet": "^8.1.0",
+    "pdfkit": "^0.17.0",
+    "pino": "^10.3.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.10.0",
+    "@types/pdfkit": "^0.17.0",
+    "@types/supertest": "^7.2.0",
+    "prisma": "6.19.3",
+    "supertest": "^7.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.0"
+  }
+}

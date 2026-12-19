@@ -1,0 +1,1541 @@
+{
+  "generated_at_utc": "2026-12-06T18:21:08.968651+00:00",
+  "file_metadata": {
+    "file_path": "C:\\Users\\HP\\OneDrive\\Desktop\\PM Accelerator\\data\\raw\\GlobalWeatherRepository.csv",
+    "file_name": "GlobalWeatherRepository.csv",
+    "file_size_bytes": 45066643,
+    "file_size_mb": 42.9789,
+    "sha256": "be39946635a451996421eaaacfba0d0b5727c6a599f3a57566f79ec2ac8ecb56",
+    "row_count": 170928,
+    "column_count": 41
+  },
+  "columns": [
+    {
+      "name": "country",
+      "pandas_dtype": "str",
+      "semantic_type": "text_or_time_string",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 211,
+      "sample_values": [
+        "Afghanistan",
+        "Albania",
+        "Algeria"
+      ]
+    },
+    {
+      "name": "location_name",
+      "pandas_dtype": "str",
+      "semantic_type": "text_or_time_string",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 268,
+      "sample_values": [
+        "Kabul",
+        "Tirana",
+        "Algiers"
+      ]
+    },
+    {
+      "name": "latitude",
+      "pandas_dtype": "float64",
+      "semantic_type": "coordinate",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 422,
+      "sample_values": [
+        "34.52",
+        "41.33",
+        "36.76"
+      ]
+    },
+    {
+      "name": "longitude",
+      "pandas_dtype": "float64",
+      "semantic_type": "coordinate",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 428,
+      "sample_values": [
+        "69.18",
+        "19.82",
+        "3.05"
+      ]
+    },
+    {
+      "name": "timezone",
+      "pandas_dtype": "str",
+      "semantic_type": "text_or_time_string",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 201,
+      "sample_values": [
+        "Asia/Kabul",
+        "Europe/Tirane",
+        "Africa/Algiers"
+      ]
+    },
+    {
+      "name": "last_updated_epoch",
+      "pandas_dtype": "int64",
+      "semantic_type": "timestamp",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 1575,
+      "sample_values": [
+        "1715849100",
+        "1715849100",
+        "1715849100"
+      ]
+    },
+    {
+      "name": "last_updated",
+      "pandas_dtype": "str",
+      "semantic_type": "timestamp",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 28420,
+      "sample_values": [
+        "2024-05-16 13:15",
+        "2024-05-16 10:45",
+        "2024-05-16 09:45"
+      ]
+    },
+    {
+      "name": "temperature_celsius",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 709,
+      "sample_values": [
+        "26.6",
+        "19.0",
+        "23.0"
+      ]
+    },
+    {
+      "name": "temperature_fahrenheit",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 1180,
+      "sample_values": [
+        "79.8",
+        "66.2",
+        "73.4"
+      ]
+    },
+    {
+      "name": "condition_text",
+      "pandas_dtype": "str",
+      "semantic_type": "text_or_time_string",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 58,
+      "sample_values": [
+        "Partly Cloudy",
+        "Partly cloudy",
+        "Sunny"
+      ]
+    },
+    {
+      "name": "wind_mph",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 189,
+      "sample_values": [
+        "8.3",
+        "6.9",
+        "9.4"
+      ]
+    },
+    {
+      "name": "wind_kph",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 189,
+      "sample_values": [
+        "13.3",
+        "11.2",
+        "15.1"
+      ]
+    },
+    {
+      "name": "wind_degree",
+      "pandas_dtype": "int64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 360,
+      "sample_values": [
+        "338",
+        "320",
+        "280"
+      ]
+    },
+    {
+      "name": "wind_direction",
+      "pandas_dtype": "str",
+      "semantic_type": "categorical",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 16,
+      "sample_values": [
+        "NNW",
+        "NW",
+        "W"
+      ]
+    },
+    {
+      "name": "pressure_mb",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 130,
+      "sample_values": [
+        "1012.0",
+        "1012.0",
+        "1011.0"
+      ]
+    },
+    {
+      "name": "pressure_in",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 269,
+      "sample_values": [
+        "29.89",
+        "29.88",
+        "29.85"
+      ]
+    },
+    {
+      "name": "precip_mm",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 708,
+      "sample_values": [
+        "0.0",
+        "0.1",
+        "0.0"
+      ]
+    },
+    {
+      "name": "precip_in",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 83,
+      "sample_values": [
+        "0.0",
+        "0.0",
+        "0.0"
+      ]
+    },
+    {
+      "name": "humidity",
+      "pandas_dtype": "int64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 99,
+      "sample_values": [
+        "24",
+        "94",
+        "29"
+      ]
+    },
+    {
+      "name": "cloud",
+      "pandas_dtype": "int64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 101,
+      "sample_values": [
+        "30",
+        "75",
+        "0"
+      ]
+    },
+    {
+      "name": "feels_like_celsius",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 822,
+      "sample_values": [
+        "25.3",
+        "19.0",
+        "24.6"
+      ]
+    },
+    {
+      "name": "feels_like_fahrenheit",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 1432,
+      "sample_values": [
+        "77.5",
+        "66.2",
+        "76.4"
+      ]
+    },
+    {
+      "name": "visibility_km",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 116,
+      "sample_values": [
+        "10.0",
+        "10.0",
+        "10.0"
+      ]
+    },
+    {
+      "name": "visibility_miles",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 16,
+      "sample_values": [
+        "6.0",
+        "6.0",
+        "6.0"
+      ]
+    },
+    {
+      "name": "uv_index",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 163,
+      "sample_values": [
+        "7.0",
+        "5.0",
+        "5.0"
+      ]
+    },
+    {
+      "name": "gust_mph",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 525,
+      "sample_values": [
+        "9.5",
+        "11.4",
+        "13.9"
+      ]
+    },
+    {
+      "name": "gust_kph",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 798,
+      "sample_values": [
+        "15.3",
+        "18.4",
+        "22.3"
+      ]
+    },
+    {
+      "name": "air_quality_Carbon_Monoxide",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 7901,
+      "sample_values": [
+        "277.0",
+        "193.6",
+        "540.7"
+      ]
+    },
+    {
+      "name": "air_quality_Ozone",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 690,
+      "sample_values": [
+        "103.0",
+        "97.3",
+        "12.2"
+      ]
+    },
+    {
+      "name": "air_quality_Nitrogen_dioxide",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 3544,
+      "sample_values": [
+        "1.1",
+        "0.9",
+        "65.1"
+      ]
+    },
+    {
+      "name": "air_quality_Sulphur_dioxide",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 3450,
+      "sample_values": [
+        "0.2",
+        "0.1",
+        "13.4"
+      ]
+    },
+    {
+      "name": "air_quality_PM2.5",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 5543,
+      "sample_values": [
+        "8.4",
+        "1.1",
+        "10.4"
+      ]
+    },
+    {
+      "name": "air_quality_PM10",
+      "pandas_dtype": "float64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 8167,
+      "sample_values": [
+        "26.6",
+        "2.0",
+        "18.4"
+      ]
+    },
+    {
+      "name": "air_quality_us-epa-index",
+      "pandas_dtype": "int64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 6,
+      "sample_values": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "air_quality_gb-defra-index",
+      "pandas_dtype": "int64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 10,
+      "sample_values": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "sunrise",
+      "pandas_dtype": "str",
+      "semantic_type": "text_or_time_string",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 522,
+      "sample_values": [
+        "04:50 AM",
+        "05:21 AM",
+        "05:40 AM"
+      ]
+    },
+    {
+      "name": "sunset",
+      "pandas_dtype": "str",
+      "semantic_type": "text_or_time_string",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 570,
+      "sample_values": [
+        "06:50 PM",
+        "07:54 PM",
+        "07:50 PM"
+      ]
+    },
+    {
+      "name": "moonrise",
+      "pandas_dtype": "str",
+      "semantic_type": "text_or_time_string",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 1445,
+      "sample_values": [
+        "12:12 PM",
+        "12:58 PM",
+        "01:15 PM"
+      ]
+    },
+    {
+      "name": "moonset",
+      "pandas_dtype": "str",
+      "semantic_type": "text_or_time_string",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 1445,
+      "sample_values": [
+        "01:11 AM",
+        "02:14 AM",
+        "02:14 AM"
+      ]
+    },
+    {
+      "name": "moon_phase",
+      "pandas_dtype": "str",
+      "semantic_type": "categorical",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 8,
+      "sample_values": [
+        "Waxing Gibbous",
+        "Waxing Gibbous",
+        "Waxing Gibbous"
+      ]
+    },
+    {
+      "name": "moon_illumination",
+      "pandas_dtype": "int64",
+      "semantic_type": "numeric",
+      "non_null_count": 170928,
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 101,
+      "sample_values": [
+        "55",
+        "55",
+        "55"
+      ]
+    }
+  ],
+  "missing_values": {
+    "total_cells": 7008048,
+    "total_missing_cells": 0,
+    "total_missing_pct": 0.0,
+    "columns_with_missing": []
+  },
+  "duplicates": {
+    "exact_duplicate_rows": 0,
+    "duplicate_country_location_epoch": 1,
+    "duplicate_country_location_last_updated": 1,
+    "duplicate_coords_epoch": 1
+  },
+  "outliers": {
+    "numeric_features": {
+      "temperature_celsius": {
+        "count": 170928,
+        "min": -29.8,
+        "p01": -3.9,
+        "q1": 16.2,
+        "median": 23.6,
+        "mean": 21.4453,
+        "std": 9.2717,
+        "q3": 27.7,
+        "p99": 39.2,
+        "max": 79.3,
+        "iqr": 11.5,
+        "lower_tukey_fence": -1.05,
+        "upper_tukey_fence": 44.95,
+        "tukey_outlier_count": 3125,
+        "tukey_outlier_pct": 1.8283
+      },
+      "temperature_fahrenheit": {
+        "count": 170928,
+        "min": -21.6,
+        "p01": 25.0,
+        "q1": 61.1,
+        "median": 74.4,
+        "mean": 70.6029,
+        "std": 16.689,
+        "q3": 81.8,
+        "p99": 102.5,
+        "max": 174.7,
+        "iqr": 20.7,
+        "lower_tukey_fence": 30.05,
+        "upper_tukey_fence": 112.85,
+        "tukey_outlier_count": 3117,
+        "tukey_outlier_pct": 1.8236
+      },
+      "wind_mph": {
+        "count": 170928,
+        "min": 2.2,
+        "p01": 2.2,
+        "q1": 3.8,
+        "median": 6.5,
+        "mean": 7.8724,
+        "std": 6.8266,
+        "q3": 10.7,
+        "p99": 23.0,
+        "max": 1841.2,
+        "iqr": 6.9,
+        "lower_tukey_fence": -6.55,
+        "upper_tukey_fence": 21.05,
+        "tukey_outlier_count": 3222,
+        "tukey_outlier_pct": 1.885
+      },
+      "wind_kph": {
+        "count": 170928,
+        "min": 3.6,
+        "p01": 3.6,
+        "q1": 6.1,
+        "median": 10.4,
+        "mean": 12.6733,
+        "std": 10.9827,
+        "q3": 17.3,
+        "p99": 37.1,
+        "max": 2963.2,
+        "iqr": 11.2,
+        "lower_tukey_fence": -10.7,
+        "upper_tukey_fence": 34.1,
+        "tukey_outlier_count": 3222,
+        "tukey_outlier_pct": 1.885
+      },
+      "wind_degree": {
+        "count": 170928,
+        "min": 1.0,
+        "p01": 6.0,
+        "q1": 81.0,
+        "median": 164.0,
+        "mean": 170.1467,
+        "std": 103.2633,
+        "q3": 256.0,
+        "p99": 356.0,
+        "max": 360.0,
+        "iqr": 175.0,
+        "lower_tukey_fence": -181.5,
+        "upper_tukey_fence": 518.5,
+        "tukey_outlier_count": 0,
+        "tukey_outlier_pct": 0.0
+      },
+      "pressure_mb": {
+        "count": 170928,
+        "min": 771.0,
+        "p01": 996.0,
+        "q1": 1010.0,
+        "median": 1014.0,
+        "mean": 1014.0373,
+        "std": 9.872,
+        "q3": 1018.0,
+        "p99": 1031.0,
+        "max": 3006.0,
+        "iqr": 8.0,
+        "lower_tukey_fence": 998.0,
+        "upper_tukey_fence": 1030.0,
+        "tukey_outlier_count": 4574,
+        "tukey_outlier_pct": 2.676
+      },
+      "pressure_in": {
+        "count": 170928,
+        "min": 22.76,
+        "p01": 29.41,
+        "q1": 29.83,
+        "median": 29.93,
+        "mean": 29.944,
+        "std": 0.2915,
+        "q3": 30.06,
+        "p99": 30.46,
+        "max": 88.77,
+        "iqr": 0.23,
+        "lower_tukey_fence": 29.485,
+        "upper_tukey_fence": 30.405,
+        "tukey_outlier_count": 5902,
+        "tukey_outlier_pct": 3.4529
+      },
+      "precip_mm": {
+        "count": 170928,
+        "min": 0.0,
+        "p01": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "mean": 0.1325,
+        "std": 0.6091,
+        "q3": 0.02,
+        "p99": 2.12,
+        "max": 74.52,
+        "iqr": 0.02,
+        "lower_tukey_fence": -0.03,
+        "upper_tukey_fence": 0.05,
+        "tukey_outlier_count": 33887,
+        "tukey_outlier_pct": 19.8253
+      },
+      "precip_in": {
+        "count": 170928,
+        "min": 0.0,
+        "p01": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "mean": 0.005,
+        "std": 0.0241,
+        "q3": 0.0,
+        "p99": 0.08,
+        "max": 2.93,
+        "iqr": 0.0,
+        "lower_tukey_fence": 0.0,
+        "upper_tukey_fence": 0.0,
+        "tukey_outlier_count": 25630,
+        "tukey_outlier_pct": 14.9946
+      },
+      "humidity": {
+        "count": 170928,
+        "min": 2.0,
+        "p01": 11.0,
+        "q1": 52.0,
+        "median": 72.0,
+        "mean": 67.0612,
+        "std": 23.3952,
+        "q3": 85.0,
+        "p99": 100.0,
+        "max": 100.0,
+        "iqr": 33.0,
+        "lower_tukey_fence": 2.5,
+        "upper_tukey_fence": 134.5,
+        "tukey_outlier_count": 2,
+        "tukey_outlier_pct": 0.0012
+      },
+      "cloud": {
+        "count": 170928,
+        "min": 0.0,
+        "p01": 0.0,
+        "q1": 0.0,
+        "median": 31.0,
+        "mean": 40.445,
+        "std": 34.9781,
+        "q3": 75.0,
+        "p99": 100.0,
+        "max": 100.0,
+        "iqr": 75.0,
+        "lower_tukey_fence": -112.5,
+        "upper_tukey_fence": 187.5,
+        "tukey_outlier_count": 0,
+        "tukey_outlier_pct": 0.0
+      },
+      "feels_like_celsius": {
+        "count": 170928,
+        "min": -40.0,
+        "p01": -8.4,
+        "q1": 15.8,
+        "median": 24.9,
+        "mean": 22.1573,
+        "std": 11.1586,
+        "q3": 29.7,
+        "p99": 43.1,
+        "max": 81.3,
+        "iqr": 13.9,
+        "lower_tukey_fence": -5.05,
+        "upper_tukey_fence": 50.55,
+        "tukey_outlier_count": 2891,
+        "tukey_outlier_pct": 1.6914
+      },
+      "feels_like_fahrenheit": {
+        "count": 170928,
+        "min": -40.0,
+        "p01": 16.9,
+        "q1": 60.4,
+        "median": 76.9,
+        "mean": 71.8787,
+        "std": 20.0834,
+        "q3": 85.5,
+        "p99": 109.6,
+        "max": 178.3,
+        "iqr": 25.1,
+        "lower_tukey_fence": 22.75,
+        "upper_tukey_fence": 123.15,
+        "tukey_outlier_count": 2836,
+        "tukey_outlier_pct": 1.6592
+      },
+      "visibility_km": {
+        "count": 170928,
+        "min": 0.0,
+        "p01": 0.4,
+        "q1": 10.0,
+        "median": 10.0,
+        "mean": 9.4991,
+        "std": 2.65,
+        "q3": 10.0,
+        "p99": 24.0,
+        "max": 32.0,
+        "iqr": 0.0,
+        "lower_tukey_fence": 10.0,
+        "upper_tukey_fence": 10.0,
+        "tukey_outlier_count": 34808,
+        "tukey_outlier_pct": 20.3641
+      },
+      "visibility_miles": {
+        "count": 170928,
+        "min": 0.0,
+        "p01": 0.0,
+        "q1": 6.0,
+        "median": 6.0,
+        "mean": 5.6177,
+        "std": 1.6535,
+        "q3": 6.0,
+        "p99": 14.0,
+        "max": 19.0,
+        "iqr": 0.0,
+        "lower_tukey_fence": 6.0,
+        "upper_tukey_fence": 6.0,
+        "tukey_outlier_count": 34607,
+        "tukey_outlier_pct": 20.2465
+      },
+      "uv_index": {
+        "count": 170928,
+        "min": 0.0,
+        "p01": 0.0,
+        "q1": 0.0,
+        "median": 1.4,
+        "mean": 3.0491,
+        "std": 3.4851,
+        "q3": 5.8,
+        "p99": 12.7,
+        "max": 16.3,
+        "iqr": 5.8,
+        "lower_tukey_fence": -8.7,
+        "upper_tukey_fence": 14.5,
+        "tukey_outlier_count": 325,
+        "tukey_outlier_pct": 0.1901
+      },
+      "gust_mph": {
+        "count": 170928,
+        "min": 2.2,
+        "p01": 2.4,
+        "q1": 6.3,
+        "median": 9.4,
+        "mean": 11.2674,
+        "std": 8.2704,
+        "q3": 15.0,
+        "p99": 32.6,
+        "max": 1845.7,
+        "iqr": 8.7,
+        "lower_tukey_fence": -6.75,
+        "upper_tukey_fence": 28.05,
+        "tukey_outlier_count": 4524,
+        "tukey_outlier_pct": 2.6467
+      },
+      "gust_kph": {
+        "count": 170928,
+        "min": 3.6,
+        "p01": 3.8,
+        "q1": 10.1,
+        "median": 15.2,
+        "mean": 18.135,
+        "std": 13.3098,
+        "q3": 24.1,
+        "p99": 52.4,
+        "max": 2970.4,
+        "iqr": 14.0,
+        "lower_tukey_fence": -10.9,
+        "upper_tukey_fence": 45.1,
+        "tukey_outlier_count": 4494,
+        "tukey_outlier_pct": 2.6292
+      },
+      "air_quality_Carbon_Monoxide": {
+        "count": 170928,
+        "min": -9999.0,
+        "p01": 75.85,
+        "q1": 174.8125,
+        "median": 264.55,
+        "mean": 414.9873,
+        "std": 693.1077,
+        "q3": 420.85,
+        "p99": 2854.0505,
+        "max": 38879.398,
+        "iqr": 246.0375,
+        "lower_tukey_fence": -194.2438,
+        "upper_tukey_fence": 789.9062,
+        "tukey_outlier_count": 15065,
+        "tukey_outlier_pct": 8.8137
+      },
+      "air_quality_Ozone": {
+        "count": 170928,
+        "min": 0.0,
+        "p01": 1.2,
+        "q1": 38.0,
+        "median": 54.0,
+        "mean": 57.7972,
+        "std": 31.3773,
+        "q3": 73.0,
+        "p99": 160.0,
+        "max": 480.7,
+        "iqr": 35.0,
+        "lower_tukey_fence": -14.5,
+        "upper_tukey_fence": 125.5,
+        "tukey_outlier_count": 5319,
+        "tukey_outlier_pct": 3.1118
+      },
+      "air_quality_Nitrogen_dioxide": {
+        "count": 170928,
+        "min": 0.0,
+        "p01": 0.0,
+        "q1": 1.7,
+        "median": 5.45,
+        "mean": 13.876,
+        "std": 22.0691,
+        "q3": 15.8,
+        "p99": 108.04,
+        "max": 427.7,
+        "iqr": 14.1,
+        "lower_tukey_fence": -19.45,
+        "upper_tukey_fence": 36.95,
+        "tukey_outlier_count": 17526,
+        "tukey_outlier_pct": 10.2534
+      },
+      "air_quality_Sulphur_dioxide": {
+        "count": 170928,
+        "min": -9999.0,
+        "p01": 0.0,
+        "q1": 1.05,
+        "median": 2.3,
+        "mean": 9.501,
+        "std": 32.3263,
+        "q3": 7.5,
+        "p99": 106.7487,
+        "max": 521.33,
+        "iqr": 6.45,
+        "lower_tukey_fence": -8.625,
+        "upper_tukey_fence": 17.175,
+        "tukey_outlier_count": 23639,
+        "tukey_outlier_pct": 13.8298
+      },
+      "air_quality_PM2.5": {
+        "count": 170928,
+        "min": 0.1,
+        "p01": 0.8,
+        "q1": 6.7,
+        "median": 12.95,
+        "mean": 22.4849,
+        "std": 34.1907,
+        "q3": 25.6,
+        "p99": 150.3902,
+        "max": 1614.1,
+        "iqr": 18.9,
+        "lower_tukey_fence": -21.65,
+        "upper_tukey_fence": 53.95,
+        "tukey_outlier_count": 14446,
+        "tukey_outlier_pct": 8.4515
+      },
+      "air_quality_PM10": {
+        "count": 170928,
+        "min": -1848.15,
+        "p01": 1.2,
+        "q1": 9.5,
+        "median": 18.5,
+        "mean": 44.983,
+        "std": 139.4066,
+        "q3": 38.295,
+        "p99": 449.735,
+        "max": 6037.29,
+        "iqr": 28.795,
+        "lower_tukey_fence": -33.6925,
+        "upper_tukey_fence": 81.4875,
+        "tukey_outlier_count": 18187,
+        "tukey_outlier_pct": 10.6402
+      },
+      "air_quality_us-epa-index": {
+        "count": 170928,
+        "min": 1.0,
+        "p01": 1.0,
+        "q1": 1.0,
+        "median": 1.0,
+        "mean": 1.638,
+        "std": 0.9085,
+        "q3": 2.0,
+        "p99": 4.73,
+        "max": 6.0,
+        "iqr": 1.0,
+        "lower_tukey_fence": -0.5,
+        "upper_tukey_fence": 3.5,
+        "tukey_outlier_count": 10383,
+        "tukey_outlier_pct": 6.0745
+      },
+      "air_quality_gb-defra-index": {
+        "count": 170928,
+        "min": 1.0,
+        "p01": 1.0,
+        "q1": 1.0,
+        "median": 2.0,
+        "mean": 2.4647,
+        "std": 2.3448,
+        "q3": 3.0,
+        "p99": 10.0,
+        "max": 10.0,
+        "iqr": 2.0,
+        "lower_tukey_fence": -2.0,
+        "upper_tukey_fence": 6.0,
+        "tukey_outlier_count": 14446,
+        "tukey_outlier_pct": 8.4515
+      },
+      "moon_illumination": {
+        "count": 170928,
+        "min": 0.0,
+        "p01": 0.0,
+        "q1": 15.0,
+        "median": 50.0,
+        "mean": 50.0583,
+        "std": 35.135,
+        "q3": 85.0,
+        "p99": 100.0,
+        "max": 100.0,
+        "iqr": 70.0,
+        "lower_tukey_fence": -90.0,
+        "upper_tukey_fence": 190.0,
+        "tukey_outlier_count": 0,
+        "tukey_outlier_pct": 0.0
+      }
+    },
+    "domain_sanity_violations": {
+      "humidity_out_of_0_100": 0,
+      "negative_precip_mm": 0,
+      "negative_wind_kph": 0,
+      "extreme_wind_kph_over_450": 1,
+      "negative_uv_index": 0,
+      "extreme_pressure_mb_outside_850_1090": 12,
+      "extreme_temperature_c_outside_m90_60": 1,
+      "negative_co": 1,
+      "negative_so2": 1,
+      "negative_pm2_5": 0,
+      "negative_pm10": 2
+    }
+  },
+  "timestamp_investigation": {
+    "has_last_updated_column": true,
+    "has_last_updated_epoch_column": true,
+    "has_lastupdated_without_underscore": false,
+    "last_updated_parseable_count": 170928,
+    "last_updated_unparseable_count": 0,
+    "last_updated_epoch_parseable_count": 170928,
+    "last_updated_epoch_unparseable_count": 0,
+    "utc_min": "2024-05-16T08:45:00+00:00",
+    "utc_max": "2026-10-13T05:45:00+00:00",
+    "utc_calendar_span_days": 879,
+    "unique_utc_dates": 879,
+    "unique_local_dates": 880,
+    "local_snapshot_hour_distribution": {
+      "0": 2053,
+      "1": 3371,
+      "2": 5782,
+      "3": 4263,
+      "4": 4614,
+      "5": 5124,
+      "6": 6140,
+      "7": 10032,
+      "8": 17245,
+      "9": 15528,
+      "10": 16512,
+      "11": 17377,
+      "12": 11858,
+      "13": 8453,
+      "14": 8680,
+      "15": 8132,
+      "16": 6418,
+      "17": 5252,
+      "18": 3902,
+      "19": 2994,
+      "20": 2411,
+      "21": 2034,
+      "22": 1319,
+      "23": 1434
+    },
+    "timezone_consistency": {
+      "matched_within_1min": 170928,
+      "mismatched_over_1min": 0,
+      "invalid_timezone_rows": 0,
+      "median_abs_diff_minutes": 0.0
+    }
+  },
+  "geography": {
+    "unique_countries": 211,
+    "unique_location_names": 268,
+    "unique_country_location_pairs": 286,
+    "unique_coordinate_pairs": 469,
+    "cities_with_changing_coordinates": 203
+  },
+  "per_city_temporal": {
+    "total_profiled_cities": 286,
+    "observations_per_city": {
+      "min": 1,
+      "p10": 1.0,
+      "q1": 52.0,
+      "median": 875.0,
+      "mean": 597.65,
+      "q3": 877.0,
+      "p90": 878.0,
+      "max": 879
+    },
+    "unique_dates_per_city": {
+      "min": 1,
+      "median": 874.0,
+      "mean": 596.19,
+      "max": 878
+    },
+    "cities_meeting_depth_thresholds": {
+      "ge_7_days": 239,
+      "ge_30_days": 227,
+      "ge_90_days": 210,
+      "ge_180_days": 204,
+      "ge_365_days": 197
+    },
+    "gap_statistics": {
+      "cities_with_zero_missing_days": 42,
+      "cities_with_at_least_one_gap": 244,
+      "median_coverage_ratio": 0.9932,
+      "median_max_gap_days": 2.0,
+      "worst_max_gap_days": 708,
+      "median_interval_hours_across_cities": 24.0,
+      "median_unique_snapshot_hours_per_city": 11.0
+    },
+    "top_10_cities_by_observations": [
+      {
+        "city_key": "Burundi / Bujumbura",
+        "observation_count": 879,
+        "unique_local_dates": 878,
+        "first_date": "2024-05-16",
+        "last_date": "2026-10-13",
+        "calendar_span_days": 880,
+        "missing_days_count": 3,
+        "coverage_ratio": 0.9966,
+        "gap_event_count": 2,
+        "max_gap_days": 2,
+        "median_interval_hours": 24.0,
+        "unique_snapshot_hours": 11
+      },
+      {
+        "city_key": "Chad / N'djamena",
+        "observation_count": 879,
+        "unique_local_dates": 878,
+        "first_date": "2024-05-16",
+        "last_date": "2026-10-13",
+        "calendar_span_days": 880,
+        "missing_days_count": 3,
+        "coverage_ratio": 0.9966,
+        "gap_event_count": 2,
+        "max_gap_days": 2,
+        "median_interval_hours": 24.0,
+        "unique_snapshot_hours": 11
+      },
+      {
+        "city_key": "Equatorial Guinea / Malabo",
+        "observation_count": 879,
+        "unique_local_dates": 878,
+        "first_date": "2024-05-16",
+        "last_date": "2026-10-13",
+        "calendar_span_days": 880,
+        "missing_days_count": 3,
+        "coverage_ratio": 0.9966,
+        "gap_event_count": 2,
+        "max_gap_days": 2,
+        "median_interval_hours": 24.0,
+        "unique_snapshot_hours": 11
+      },
+      {
+        "city_key": "Eritrea / Asmara",
+        "observation_count": 879,
+        "unique_local_dates": 878,
+        "first_date": "2024-05-16",
+        "last_date": "2026-10-13",
+        "calendar_span_days": 880,
+        "missing_days_count": 3,
+        "coverage_ratio": 0.9966,
+        "gap_event_count": 2,
+        "max_gap_days": 2,
+        "median_interval_hours": 24.0,
+        "unique_snapshot_hours": 11
+      },
+      {
+        "city_key": "Ghana / Accra",
+        "observation_count": 879,
+        "unique_local_dates": 878,
+        "first_date": "2024-05-16",
+        "last_date": "2026-10-13",
+        "calendar_span_days": 880,
+        "missing_days_count": 3,
+        "coverage_ratio": 0.9966,
+        "gap_event_count": 2,
+        "max_gap_days": 2,
+        "median_interval_hours": 24.0,
+        "unique_snapshot_hours": 11
+      },
+      {
+        "city_key": "Iraq / Baghdad",
+        "observation_count": 879,
+        "unique_local_dates": 878,
+        "first_date": "2024-05-16",
+        "last_date": "2026-10-13",
+        "calendar_span_days": 880,
+        "missing_days_count": 3,
+        "coverage_ratio": 0.9966,
+        "gap_event_count": 2,
+        "max_gap_days": 2,
+        "median_interval_hours": 24.0,
+        "unique_snapshot_hours": 11
+      },
+      {
+        "city_key": "Japan / Tokyo",
+        "observation_count": 879,
+        "unique_local_dates": 877,
+        "first_date": "2024-05-16",
+        "last_date": "2026-10-13",
+        "calendar_span_days": 880,
+        "missing_days_count": 4,
+        "coverage_ratio": 0.9955,
+        "gap_event_count": 3,
+        "max_gap_days": 2,
+        "median_interval_hours": 24.0,
+        "unique_snapshot_hours": 11
+      },
+      {
+        "city_key": "Malta / Valletta",
+        "observation_count": 879,
+        "unique_local_dates": 878,
+        "first_date": "2024-05-16",
+        "last_date": "2026-10-13",
+        "calendar_span_days": 880,
+        "missing_days_count": 3,
+        "coverage_ratio": 0.9966,
+        "gap_event_count": 2,
+        "max_gap_days": 2,
+        "median_interval_hours": 24.0,
+        "unique_snapshot_hours": 11
+      },
+      {
+        "city_key": "Poland / Warsaw",
+        "observation_count": 879,
+        "unique_local_dates": 878,
+        "first_date": "2024-05-16",
+        "last_date": "2026-10-13",
+        "calendar_span_days": 880,
+        "missing_days_count": 3,
+        "coverage_ratio": 0.9966,
+        "gap_event_count": 2,
+        "max_gap_days": 2,
+        "median_interval_hours": 24.0,
+        "unique_snapshot_hours": 11
+      },
+      {
+        "city_key": "Senegal / Dakar",
+        "observation_count": 879,
+        "unique_local_dates": 878,
+        "first_date": "2024-05-16",
+        "last_date": "2026-10-13",
+        "calendar_span_days": 880,
+        "missing_days_count": 3,
+        "coverage_ratio": 0.9966,
+        "gap_event_count": 2,
+        "max_gap_days": 2,
+        "median_interval_hours": 24.0,
+        "unique_snapshot_hours": 11
+      }
+    ],
+    "bottom_10_cities_by_observations": [
+      {
+        "city_key": "B\u00e9lgica / Bern",
+        "observation_count": 1,
+        "unique_local_dates": 1,
+        "first_date": "2024-07-13",
+        "last_date": "2024-07-13",
+        "calendar_span_days": 0,
+        "missing_days_count": 0,
+        "coverage_ratio": 1.0,
+        "gap_event_count": 0,
+        "max_gap_days": 0,
+        "median_interval_hours": null,
+        "unique_snapshot_hours": 1
+      },
+      {
+        "city_key": "China / Beijing Shi",
+        "observation_count": 1,
+        "unique_local_dates": 1,
+        "first_date": "2024-07-13",
+        "last_date": "2024-07-13",
+        "calendar_span_days": 0,
+        "missing_days_count": 0,
+        "coverage_ratio": 1.0,
+        "gap_event_count": 0,
+        "max_gap_days": 0,
+        "median_interval_hours": null,
+        "unique_snapshot_hours": 1
+      },
+      {
+        "city_key": "Estonie / Tallinn",
+        "observation_count": 1,
+        "unique_local_dates": 1,
+        "first_date": "2024-07-13",
+        "last_date": "2024-07-13",
+        "calendar_span_days": 0,
+        "missing_days_count": 0,
+        "coverage_ratio": 1.0,
+        "gap_event_count": 0,
+        "max_gap_days": 0,
+        "median_interval_hours": null,
+        "unique_snapshot_hours": 1
+      },
+      {
+        "city_key": "Inde / New Delhi",
+        "observation_count": 1,
+        "unique_local_dates": 1,
+        "first_date": "2024-07-13",
+        "last_date": "2024-07-13",
+        "calendar_span_days": 0,
+        "missing_days_count": 0,
+        "coverage_ratio": 1.0,
+        "gap_event_count": 0,
+        "max_gap_days": 0,
+        "median_interval_hours": null,
+        "unique_snapshot_hours": 1
+      },
+      {
+        "city_key": "Jemen / Sanaa",
+        "observation_count": 1,
+        "unique_local_dates": 1,
+        "first_date": "2024-07-13",
+        "last_date": "2024-07-13",
+        "calendar_span_days": 0,
+        "missing_days_count": 0,
+        "coverage_ratio": 1.0,
+        "gap_event_count": 0,
+        "max_gap_days": 0,
+        "median_interval_hours": null,
+        "unique_snapshot_hours": 1
+      },
+      {
+        "city_key": "Komoren / Moroni",
+        "observation_count": 1,
+        "unique_local_dates": 1,
+        "first_date": "2024-07-13",
+        "last_date": "2024-07-13",
+        "calendar_span_days": 0,
+        "missing_days_count": 0,
+        "coverage_ratio": 1.0,
+        "gap_event_count": 0,
+        "max_gap_days": 0,
+        "median_interval_hours": null,
+        "unique_snapshot_hours": 1
+      },
+      {
+        "city_key": "Kuwait / Kuwait",
+        "observation_count": 1,
+        "unique_local_dates": 1,
+        "first_date": "2024-07-13",
+        "last_date": "2024-07-13",
+        "calendar_span_days": 0,
+        "missing_days_count": 0,
+        "coverage_ratio": 1.0,
+        "gap_event_count": 0,
+        "max_gap_days": 0,
+        "median_interval_hours": null,
+        "unique_snapshot_hours": 1
+      },
+      {
+        "city_key": "Letonia / Riga",
+        "observation_count": 1,
+        "unique_local_dates": 1,
+        "first_date": "2024-07-13",
+        "last_date": "2024-07-13",
+        "calendar_span_days": 0,
+        "missing_days_count": 0,
+        "coverage_ratio": 1.0,
+        "gap_event_count": 0,
+        "max_gap_days": 0,
+        "median_interval_hours": null,
+        "unique_snapshot_hours": 1
+      },
+      {
+        "city_key": "Mal\u00e1sia / Ivory Ivory Ban",
+        "observation_count": 1,
+        "unique_local_dates": 1,
+        "first_date": "2024-07-13",
+        "last_date": "2024-07-13",
+        "calendar_span_days": 0,
+        "missing_days_count": 0,
+        "coverage_ratio": 1.0,
+        "gap_event_count": 0,
+        "max_gap_days": 0,
+        "median_interval_hours": null,
+        "unique_snapshot_hours": 1
+      },
+      {
+        "city_key": "Marrocos / Morocco City",
+        "observation_count": 1,
+        "unique_local_dates": 1,
+        "first_date": "2024-07-13",
+        "last_date": "2024-07-13",
+        "calendar_span_days": 0,
+        "missing_days_count": 0,
+        "coverage_ratio": 1.0,
+        "gap_event_count": 0,
+        "max_gap_days": 0,
+        "median_interval_hours": null,
+        "unique_snapshot_hours": 1
+      }
+    ]
+  },
+  "time_series_feasibility": {
+    "verdict": "FEASIBLE_WITH_CONTIGUITY_AND_HOUR_CONTROLS",
+    "summary": "Genuine daily-scale per-city forecasting is feasible for well-covered cities (210/286 cities have >= 90 unique dates; median coverage ratio=0.9932), provided missing-day gaps and varying snapshot hours are handled explicitly without fabricating data.",
+    "caveats": [
+      "Only 42/286 cities have zero missing calendar days; classical ARIMA/SARIMAX cannot run blindly across unverified raw city series without gap handling or filtering to contiguous subsets.",
+      "Median city observations span 11.0 distinct local snapshot hours, introducing diurnal temperature variance unless local hour-of-day is modeled."
+    ],
+    "criteria_observed": {
+      "total_profiled_cities": 286,
+      "median_unique_dates_per_city": 874.0,
+      "cities_ge_30_dates": 227,
+      "cities_ge_90_dates": 210,
+      "zero_gap_cities": 42,
+      "median_coverage_ratio": 0.9932,
+      "utc_span_days": 879
+    }
+  },
+  "targets_and_leakage": {
+    "candidate_targets": [
+      {
+        "target": "temperature_celsius",
+        "present": true,
+        "task": "Next-day or lead-horizon temperature forecasting (primary regression target)"
+      },
+      {
+        "target": "feels_like_celsius",
+        "present": true,
+        "task": "Apparent thermal comfort estimation (secondary regression target)"
+      },
+      {
+        "target": "precip_mm",
+        "present": true,
+        "task": "Precipitation amount / rain occurrence risk (zero-inflated regression/classification)"
+      },
+      {
+        "target": "air_quality_PM2.5",
+        "present": true,
+        "task": "Particulate matter pollution analysis & forecasting"
+      },
+      {
+        "target": "air_quality_us-epa-index",
+        "present": true,
+        "task": "Ordinal/categorical air quality severity classification"
+      }
+    ],
+    "data_leakage_risks": [
+      {
+        "risk": "Unit-duplicate columns",
+        "severity": "CRITICAL",
+        "columns_detected": {
+          "temperature_fahrenheit": "temperature_celsius",
+          "wind_mph": "wind_kph",
+          "gust_mph": "gust_kph",
+          "pressure_in": "pressure_mb",
+          "precip_in": "precip_mm",
+          "visibility_miles": "visibility_km"
+        },
+        "mitigation": "Drop imperial unit duplicates before modeling temperature_celsius, wind_kph, pressure_mb, precip_mm, or visibility_km."
+      },
+      {
+        "risk": "Contemporaneous same-timestamp targets/proxies",
+        "severity": "HIGH",
+        "columns_detected": [
+          "feels_like_celsius",
+          "condition_text",
+          "humidity",
+          "cloud",
+          "pressure_mb",
+          "uv_index"
+        ],
+        "mitigation": "For true t+1 forecasting, shift predictor features strictly to <= t (lagged observations) rather than using same-day t+1 measurements."
+      },
+      {
+        "risk": "Random train/test split temporal leakage",
+        "severity": "CRITICAL",
+        "columns_detected": [
+          "last_updated_epoch",
+          "last_updated",
+          "country",
+          "location_name"
+        ],
+        "mitigation": "Never use random shuffled splits; enforce chronological cutoff splits on last_updated_epoch across all cities."
+      },
+      {
+        "risk": "Global preprocessing statistics leakage",
+        "severity": "MEDIUM",
+        "columns_detected": [
+          "all numeric & imputed features"
+        ],
+        "mitigation": "Fit scalers, imputers, and encoders exclusively on the chronological training partition."
+      }
+    ]
+  }
+}

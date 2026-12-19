@@ -1,0 +1,9 @@
+{
+  "dataset": "nelgiriyewithana/global-weather-repository",
+  "source": "kagglehub://nelgiriyewithana/global-weather-repository/GlobalWeatherRepository.csv",
+  "auth_mode": "kagglehub_sdk",
+  "filename": "GlobalWeatherRepository.csv",
+  "size_bytes": 45066643,
+  "sha256": "be39946635a451996421eaaacfba0d0b5727c6a599f3a57566f79ec2ac8ecb56",
+  "recorded_at_utc": "2026-12-06T18:17:06.053988+00:00"
+}

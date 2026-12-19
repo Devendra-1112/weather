@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --cc-bg-canvas: #f4f7fb;
+    --cc-bg-surface: #ffffff;
+    --cc-bg-surface-muted: #eef3fa;
+    --cc-bg-glass: rgba(255, 255, 255, 0.86);
+    --cc-border: rgba(15, 23, 42, 0.11);
+    --cc-border-strong: rgba(15, 23, 42, 0.18);
+    --cc-text-primary: #0b1220;
+    --cc-text-secondary: #3e4c63;
+    --cc-text-muted: #64748b;
+    --cc-accent: #0284c7;
+    --cc-accent-soft: rgba(2, 132, 199, 0.12);
+  }
+
+  .dark {
+    --cc-bg-canvas: #060a13;
+    --cc-bg-surface: #0d1424;
+    --cc-bg-surface-muted: #131c31;
+    --cc-bg-glass: rgba(13, 20, 36, 0.78);
+    --cc-border: rgba(148, 163, 184, 0.14);
+    --cc-border-strong: rgba(148, 163, 184, 0.25);
+    --cc-text-primary: #f1f5f9;
+    --cc-text-secondary: #cbd5e1;
+    --cc-text-muted: #94a3b8;
+    --cc-accent: #38bdf8;
+    --cc-accent-soft: rgba(56, 189, 248, 0.14);
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--cc-bg-canvas);
+    color: var(--cc-text-primary);
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--cc-bg-canvas);
+    color: var(--cc-text-primary);
+    overflow-x: hidden;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.cc-surface {
+  background-color: var(--cc-bg-surface);
+  border: 1px solid var(--cc-border);
+}
+
+.cc-glass {
+  background: var(--cc-bg-glass);
+  border: 1px solid var(--cc-border);
+  backdrop-filter: blur(12px);
+}
+
+.cc-muted-surface {
+  background-color: var(--cc-bg-surface-muted);
+  border: 1px solid var(--cc-border);
+}
+
+.cc-focus-ring:focus-visible {
+  outline: 2px solid var(--cc-accent);
+  outline-offset: 2px;
+}
+
+/* Leaflet map surface tuning */
+.leaflet-container {
+  font-family: inherit;
+  border-radius: 0.75rem;
+  z-index: 1;
+}
